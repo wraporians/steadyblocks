@@ -2,35 +2,32 @@
 
 Website for [steadyblocks.dev](https://steadyblocks.dev). Static, no build step: `public/` is served as-is.
 
-## Design
+## Current page
 
-Identity is stacked, level courses of blocks (see `public/logo.svg`): the library
-holds its level while the theme changes around it. Deep ink (`#0C1524`) with a
-cobalt accent (`#1B4BD8`) is the default palette; teal, slate and crimson are
-alternates, each with a real dark mode. No yellowish paper/sage, no gradients,
-glass, pills, eyebrows or card grids.
+A Coming Soon page. It says what Steadyblocks is — UI components for React, Vue
+and React Native, comfort themes (density, text size, motion), accessibility,
+agent-ready docs — and what arrives with the first release: 66 components,
+themes, documentation and npm packages. The only call to action is the GitHub
+repository (watch/star for release notifications); there is no email capture.
 
-The first screen is a working playground, not a picture of one: Button, Input
-(with a real invalid state), Tabs, Switch, Slider and Dialog, plus live theme
-controls for palette, mode, density, text size and motion. The code panel
-rewrites itself from the current state. Below it: a searchable catalogue of
-all 66 components and a spec table. Every colour and font comes from the
-tokens at the top of `public/index.html`; comfort values match the product
-contract (density compact/comfortable/spacious, text standard/large/larger,
-motion full/reduced/none).
+Identity is the datum-course logo in `public/logo.svg` (ink `#14201A`, green
+accent `#0E6B4A`, paper `#F4F7F5`, with dark-mode variants). Favicons:
+`public/favicon.svg`, `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png`.
+Every colour and font comes from the tokens at the top of `public/index.html`.
+No gradients, glass, pills, eyebrows or card grids; focus-visible outlines,
+`prefers-reduced-motion` and `prefers-color-scheme` are honoured.
 
-Note: the site palettes (cobalt/teal/slate/crimson) lead the product rename;
-product tokens still carry the older curated palette names and need syncing
-before publish.
+The earlier playground rebuild is preserved outside `public/` (not served,
+not in this repository) and returns when the library is ready to show working
+components.
 
 ## Deploy (Cloudflare)
 
 Cloudflare Worker serves `public/` from `wraporians/steadyblocks` main.
-Push to main and verify https://steadyblocks.dev loads, the theme controls
-retheme the whole page, and catalogue search filters.
+Push to main and verify https://steadyblocks.dev loads the Coming Soon page
+and the GitHub links resolve.
 
 ## Copy rule
 
 Visitor-facing copy only: no roadmap, release-process or internal status
-language on the page. One honest line by the install snippet until packages
-are on npm; update it at first publish.
+language on the page beyond an honest "coming soon".
