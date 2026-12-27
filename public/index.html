@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steadyblocks — framework-agnostic UI library</title><meta name="description" content="66 components, one spec across React, Vue and React Native. Comfort axes, AA contrast receipts, zero runtime dependencies. Pre-release.">
+<link rel="icon" href="/logo.svg"><style>
+:root{--paper:#F5F4ED;--ink:#1E2B23;--sage:#33513C;--mid:#6E8B6F;--line:#C3CDBD;--muted:#5C6B5E}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "IBM Plex Sans",Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+nav a{color:var(--ink);margin-left:20px}h1{font-size:40px;line-height:1.1;letter-spacing:-1px;margin:32px 0 12px}.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.demo{border:1px solid var(--line);background:#fff;padding:20px;margin:24px 0}.slots button{padding:10px 14px;margin:4px;border:1px solid var(--sage);background:#fff;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--sage);color:#fff}.primary{background:var(--sage);color:#fff;border:0;padding:12px 20px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:16px 0}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><strong>steadyblocks</strong><nav><a href="#components">Components</a><a href="#themes">Themes</a><a href="https://github.com/wraporians/Wrapcraft">Docs</a></nav></header>
+<p class="mono">PRE-RELEASE · NOTHING ON NPM YET</p>
+<h1>66 components. One spec.<br>React, Vue, React Native.</h1>
+<p>Comfort is in the token contract: density, motion and text size, with AA contrast checked in tests. Zero runtime dependencies, copy-paste ownership.</p>
+<section class="demo" aria-label="Working booking demo"><h2>Book a slot</h2><div class="slots" id="slots">
+<button aria-pressed="false">09:00</button><button aria-pressed="false">10:30</button><button aria-pressed="false">14:00</button><button aria-pressed="false">16:30</button></div>
+<p id="picked" aria-live="polite">No slot picked.</p><button class="primary" id="confirm">Confirm booking</button></section>
+<h2 id="components">What ships</h2><table><tr><th>Area</th><th>State</th></tr>
+<tr><td>Components</td><td>66/66, React + Vue + React Native</td></tr>
+<tr><td>Themes</td><td id="themes">4 curated palettes, light/dark, status colours</td></tr>
+<tr><td>Accessibility</td><td>Focus restore, keyboard paths, AA receipts</td></tr>
+<tr><td>Agent surface</td><td>llms.txt, registry, MCP</td></tr></table>
+<p><code>import { Button } from "@steadyblocks/react"</code> — after first publish.</p>
+<footer class="mono">STEADYBLOCKS.DEV · BY WRAPORIANS</footer></div>
+<script>let s="";document.querySelectorAll("#slots button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#slots button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");s=b.textContent;picked.textContent="Picked "+s});confirm.onclick=()=>picked.textContent=s?"Booked "+s+" (demo).":"Pick a slot first.";</script>
+</body></html>
