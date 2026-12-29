@@ -17,6 +17,7 @@ const NAV: [string, string][] = [
 export default function App() {
   const [path, navRoute, isPop] = useRoute();
   const [comfortOpen, setComfortOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLDialogElement>(null);
@@ -24,7 +25,7 @@ export default function App() {
   const didMountRef = useRef(false);
   const { comfort, set } = useComfort();
 
-  const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); setComfortOpen(false); }, [navRoute]);
+  const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); setComfortOpen(false); setMenuOpen(false); }, [navRoute]);
 
   const route = matchRoute(path);
   const compMatch = route?.pattern === '/components/:slug' ? [path, route.params.slug] : null;
@@ -32,6 +33,7 @@ export default function App() {
 
   useEffect(() => {
     setComfortOpen(false);
+    setMenuOpen(false);
     const componentName = compMatch ? COMPONENTS.find((c) => c.slug === compMatch[1])?.name : undefined;
     const docTitle = docMatch ? DOC_TITLES[docMatch[1]] : undefined;
     applyMeta(path, { componentName, docTitle });
@@ -95,7 +97,11 @@ export default function App() {
           <a className="brand" href="/" onClick={spaClick(nav, '/')} aria-label="Steadyblocks home">
             <Logo /><span><b>steady</b>blocks</span>
           </a>
-          <nav className="main" aria-label="Main">
+          <button type="button" className="tool-btn menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav"
+            onClick={() => setMenuOpen((o) => !o)}>
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+          <nav id="main-nav" className={menuOpen ? 'main open' : 'main'} aria-label="Main">
             {NAV.map(([to, label]) => (
               <a key={to} href={to} aria-current={path === to || path.startsWith(to + '/') ? 'page' : undefined}
                 onClick={spaClick(nav, to)}>{label}</a>

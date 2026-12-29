@@ -8,3 +8,5 @@ directory = "./dist"
 # True SPA: unknown paths (every subroute deep link) serve index.html,
 # the client router renders the matching route.
 not_found_handling = "single-page-application"
+
+[previews]
