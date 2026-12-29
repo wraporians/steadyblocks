@@ -1,8 +1,10 @@
 # Steadyblocks
 UI components for React, Vue and React Native. Density, text size and motion
 are theme settings components are built to obey. Pre-release: not on npm yet; 4 of 66 components have live examples on the site.
-Planned packages: @steadyblocks/react, @steadyblocks/vue,
-@steadyblocks/react-native, @steadyblocks/tokens.
+Packages in https://github.com/wraporians/Steadyblocks-ui (v0.1.0, unpublished):
+@steadyblocks/react, @steadyblocks/vue, @steadyblocks/react-native,
+@steadyblocks/tokens, @steadyblocks/core, @steadyblocks/cli (npx @steadyblocks/cli),
+@steadyblocks/mcp (steadyblocks-mcp, stdio JSON-RPC).
 Set data-sb-palette (level|harbour|graphite|kiln), data-sb-mode,
 data-sb-density, data-sb-text-size, data-sb-motion on the root element.
 Catalogue: /components (66). Themes: /themes. Docs: /docs.

@@ -2,8 +2,9 @@
 // strings, anti-slop bans (gradient/glass/pill), honest pre-release copy.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const fail = [];
 const ok = (cond, msg) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${msg}`); if (!cond) fail.push(msg); };
 
@@ -11,6 +12,7 @@ const data = readFileSync(join(root, 'src/data.ts'), 'utf8');
 const slugs = [...data.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
 ok(slugs.length === 66, `catalogue has 66 components (found ${slugs.length})`);
 for (const s of ['button', 'input', 'dialog', 'tabs']) ok(slugs.includes(s), `rich component present: ${s}`);
+ok(/slug: "dialog"[^}]*frameworks: \[[^\]]*"react-native"/.test(data), 'dialog lists react-native framework');
 
 const css = readFileSync(join(root, 'src/styles.css'), 'utf8');
 ok(!/linear-gradient|backdrop-filter/.test(css), 'no gradient/glass in CSS');

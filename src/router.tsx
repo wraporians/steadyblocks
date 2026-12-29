@@ -11,8 +11,9 @@ export type Nav = (to: string) => void;
 
 const normalize = (p: string) => p.replace(/\/+$/, '') || '/';
 
-export function useRoute(): [string, Nav] {
+export function useRoute(): [string, Nav, boolean] {
   const [path, setPath] = useState(() => normalize(window.location.pathname));
+  const [isPop, setIsPop] = useState(false);
 
   const nav = useCallback<Nav>((to) => {
     if (normalize(to) === normalize(window.location.pathname)) {
@@ -22,16 +23,17 @@ export function useRoute(): [string, Nav] {
     // Remember scroll position of the page we are leaving.
     sessionStorage.setItem(`sb-scroll:${normalize(window.location.pathname)}`, String(window.scrollY));
     window.history.pushState(null, '', to);
+    setIsPop(false);
     setPath(normalize(to));
   }, []);
 
   useEffect(() => {
-    const onPop = () => setPath(normalize(window.location.pathname));
+    const onPop = () => { setIsPop(true); setPath(normalize(window.location.pathname)); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  return [path, nav];
+  return [path, nav, isPop];
 }
 
 /** Intercept only plain left-clicks; cmd/ctrl/shift/middle click keep
@@ -73,7 +75,7 @@ export function matchRoute(path: string): { pattern: string; params: Record<stri
 }
 
 const META: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a UI component library for React, Vue and React Native. Pre-release UI components for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
+  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a pre-release UI component library for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
   '/components': { title: 'Components — Steadyblocks', description: '66 Steadyblocks registry components for React, Vue and React Native; 4 live examples so far.' },
   '/themes': { title: 'Themes — Steadyblocks', description: 'Four palettes, light and dark, with computed contrast receipts and live comfort axes: density, text size, motion.' },
   '/docs': { title: 'Docs — Steadyblocks', description: 'Getting started, theming, accessibility and agent docs for Steadyblocks.' },
@@ -85,14 +87,18 @@ const META: Record<string, { title: string; description: string }> = {
 /** Per-route SEO basics for an SPA: title, description, canonical, OG.
  *  Crawlers that run JS see these; the static index.html carries the
  *  home defaults, sitemap.xml lists every subroute. */
-export function applyMeta(path: string, componentName?: string) {
-  const comp = path.match(/^\/components\/([a-z0-9-]+)$/);
-  const doc = path.match(/^\/docs\/([a-z-]+)$/);
-  const meta = META[path] ?? (comp
-    ? { title: `${componentName ?? comp[1]} — Steadyblocks component`, description: `${componentName ?? comp[1]} component: registry spec, planned install shape and comfort contract.` }
-    : doc
-      ? { title: `${doc[1].replace(/-/g, ' ')} — Steadyblocks docs`, description: `Steadyblocks documentation: ${doc[1].replace(/-/g, ' ')}.` }
-      : { title: 'Not found — Steadyblocks', description: 'This Steadyblocks page does not exist.' });
+export function applyMeta(path: string, opts?: { componentName?: string; docTitle?: string }) {
+  const matched = matchRoute(path);
+  let meta = META[path];
+  if (!meta) {
+    if (matched?.pattern === '/components/:slug' && opts?.componentName) {
+      meta = { title: `${opts.componentName} — Steadyblocks component`, description: `${opts.componentName} component: registry spec, planned install shape and comfort contract.` };
+    } else if (matched?.pattern === '/docs/:slug' && opts?.docTitle) {
+      meta = { title: `${opts.docTitle} — Steadyblocks docs`, description: `Steadyblocks documentation: ${opts.docTitle}.` };
+    } else {
+      meta = { title: 'Not found — Steadyblocks', description: 'This Steadyblocks page does not exist.' };
+    }
+  }
   document.title = meta.title;
   const set = (sel: string, attr: string, value: string) =>
     document.querySelector(sel)?.setAttribute(attr, value);

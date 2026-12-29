@@ -51,7 +51,7 @@ function Bench({ nav }: { nav: Nav }) {
           <h3>Comfort settings</h3>
           <ComfortControls />
         </div>
-        <CodePanel title="your root element" code={comfortCode(comfort)} />
+        <CodePanel title="Your root element" code={comfortCode(comfort)} />
       </div>
     </div>
   );
@@ -72,7 +72,7 @@ export function Home({ nav }: { nav: Nav }) {
   return (
     <>
       <section className="hero wrap">
-        <h1>UI components that stay comfortable to use.</h1>
+        <h1>UI components that stay comfortable to use</h1>
         <p className="lede">
           Steadyblocks is a component library for React, Vue and React Native. Density, text size and motion
           are theme settings the components are built to obey. Contrast ratios are computed from the tokens
@@ -97,7 +97,7 @@ export function Home({ nav }: { nav: Nav }) {
               throughout, AAA for body text. The table is the full set.
             </p>
             <p className="muted">
-              Pre-release honesty: Steadyblocks is not on npm yet. The catalogue, themes and docs here are the
+              Steadyblocks is not on npm yet. The catalogue, themes and docs here are the
               shape of the first release; watch the GitHub repository for the publish notice.
             </p>
           </div>
@@ -123,7 +123,7 @@ export function Home({ nav }: { nav: Nav }) {
               <tr><th scope="row">Catalogue</th><td>66 components in the registry spec for React, Vue and React Native; 4 have live examples on this site so far. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
               <tr><th scope="row">Comfort axes</th><td>Density (36 / 44 / 52px controls), text size (100 / 112.5 / 125%), motion (full / reduced / none), four palettes, light and dark.</td></tr>
               <tr><th scope="row">Accessibility</th><td>Keyboard maps documented for the live-example components (Button, Input, Dialog, Tabs); the rest are release-gate work. Focus ring has its own token; forced-colors support in the token CSS.</td></tr>
-              <tr><th scope="row">Agents</th><td>llms.txt is live on this site. A public registry.json and MCP config are planned with the first release. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
+              <tr><th scope="row">Agents</th><td>llms.txt is live on this site. <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> (v0.1.0, not on npm yet). <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
               <tr><th scope="row">Blocks</th><td>Composed sections are planned as a paid layer. The core catalogue stays free. <A to="/blocks" nav={nav}>Blocks</A> and <A to="/pricing" nav={nav}>pricing</A>.</td></tr>
               <tr><th scope="row">Install (planned)</th><td><code>npm install @steadyblocks/react @steadyblocks/tokens</code> — planned package names, not published yet.</td></tr>
             </tbody>
@@ -143,7 +143,7 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
     (cat === 'All' || c.category === cat) &&
     (c.name + ' ' + c.slug + ' ' + c.category).toLowerCase().includes(query.trim().toLowerCase())), [query, cat]);
   return (
-    <section className="wrap" style={{ padding: '40px 20px 64px' }}>
+    <section className="wrap page">
       <h1>Components</h1>
       <p className="lede">Components in the registry spec for React, Vue and React Native. Button, Input, Dialog and Tabs
         have live examples today; the rest show their registry spec while examples are written.</p>
@@ -153,7 +153,7 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
           <input id="comp-search" className="input" type="search" value={query} placeholder="Try dialog, tabs, chart…"
             onChange={(e) => setQuery(e.target.value)} />
         </div>
-        <p className="muted" aria-live="polite" style={{ margin: 0 }}>{filtered.length} of 66 shown</p>
+        <p className="muted" aria-live="polite" style={{ margin: 0 }}>{filtered.length} of {COMPONENTS.length} shown</p>
       </div>
       <div className="cat-row" role="group" aria-label="Filter by category">
         {['All', ...CATEGORIES].map((c) => (
@@ -190,9 +190,9 @@ const KEYBOARD: Record<string, [string, string][]> = {
 
 const PROPS: Record<string, [string, string, string][]> = {
   button: [['variant', '"primary" | "secondary" | "ghost" | "danger"', '"primary"'], ['size', '"sm" | "md" | "lg"', '"md"'], ['loading', 'boolean', 'false'], ['disabled', 'boolean', 'false']],
-  input: [['size', '"sm" | "md" | "lg"', '"md"'], ['invalid', 'boolean', 'false'], ['readOnly', 'boolean', 'false'], ['disabled', 'boolean', 'false']],
-  dialog: [['open', 'boolean', '—'], ['defaultOpen', 'boolean', 'false'], ['onOpenChange', '(open: boolean) => void', '—'], ['size', '"sm" | "md" | "lg"', '"md"']],
-  tabs: [['value', 'string', '—'], ['defaultValue', 'string', 'first tab'], ['onValueChange', '(value: string) => void', '—'], ['orientation', '"horizontal" | "vertical"', '"horizontal"']],
+  input: [['label', 'string', '—'], ['description', 'string', '—'], ['error', 'string', '—'], ['required', 'boolean', 'false'], ['size', '"sm" | "md" | "lg"', '"md"'], ['readOnly', 'boolean', 'false'], ['disabled', 'boolean', 'false']],
+  dialog: [['open', 'boolean', '—'], ['onClose', '() => void', '—'], ['title', 'string', '—'], ['description', 'string', '—'], ['footer', 'ReactNode', '—'], ['size', '"sm" | "md" | "lg"', '"md"'], ['closeLabel', 'string', '"Close"']],
+  tabs: [['value', 'string', '—'], ['defaultValue', 'string', 'first tab'], ['onValueChange', '(value: string) => void', '—'], ['orientation', '"horizontal" | "vertical"', '"horizontal"'], ['activationMode', '"automatic" | "manual"', '"automatic"']],
 };
 
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
@@ -244,12 +244,12 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
 
         <h2 style={{ marginTop: 40 }}>Installation</h2>
         <p className="muted">Pre-release: packages are not on npm yet. This is the planned install shape.</p>
-        <CodePanel title="terminal (planned)" code={`npm install @steadyblocks/react @steadyblocks/tokens`} />
+        <CodePanel title="Terminal (planned)" code={`npm install @steadyblocks/react @steadyblocks/tokens`} />
         <div style={{ height: 12 }} />
-        <CodePanel title="import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";`} />
+        <CodePanel title="Import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";${entry.css ? `\nimport "@steadyblocks/tokens/${entry.css}";` : ''}`} />
 
         <h2 style={{ marginTop: 40 }}>Usage</h2>
-        <CodePanel title="usage" code={rich ? rich.usage : `<${importName} />`} />
+        <CodePanel title="Usage" code={rich ? rich.usage : `<${importName} />`} />
 
         <h2 style={{ marginTop: 40 }}>Comfort behaviour</h2>
         <p>
@@ -307,7 +307,7 @@ const PALETTES = [
 export function Themes({ nav }: { nav: Nav }) {
   const { comfort, set } = useComfort();
   return (
-    <section className="wrap" style={{ padding: '40px 20px 64px' }}>
+    <section className="wrap page">
       <h1>Themes</h1>
       <p className="lede">Four palettes with distinct jobs, light and dark, each carrying density, text size and
         motion settings. Pick one and the whole site, including this page, restyles.</p>
@@ -350,7 +350,7 @@ export function Themes({ nav }: { nav: Nav }) {
         boundary, clears 3:1), <code>accent</code>, <code>accent-hover</code>, <code>on-accent</code>,{' '}
         <code>focus</code>, plus status colours always paired with text or icon. A Figma variables export
         (W3C DTCG) is planned from the same source; it is not published yet. Details in <A to="/docs/theming" nav={nav}>theming docs</A>.</p>
-      <CodePanel title="current setting" code={comfortCode(comfort)} />
+      <CodePanel title="Current setting" code={comfortCode(comfort)} />
     </section>
   );
 }
@@ -366,9 +366,9 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         commands below are the planned shape from the registry, shown so the docs can be judged before publish.
         Nothing here will install today.</div>
       <h2>1. Install (planned)</h2>
-      <CodePanel title="terminal" code={'npm install @steadyblocks/react @steadyblocks/tokens\n# Vue:          @steadyblocks/vue\n# React Native: @steadyblocks/react-native'} />
+      <CodePanel title="Terminal" code={'npm install @steadyblocks/react @steadyblocks/tokens\n# Vue:          @steadyblocks/vue\n# React Native: @steadyblocks/react-native\n# CLI:          npx @steadyblocks/cli init'} />
       <h2 style={{ marginTop: 32 }}>2. Import tokens and a component</h2>
-      <CodePanel title="app.tsx" code={'import "@steadyblocks/tokens/tokens.css";\nimport { Button, Input } from "@steadyblocks/react";\n\nexport function Save() {\n  return <Button variant="primary">Save changes</Button>;\n}'} />
+      <CodePanel title="app.tsx" code={'import "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/button.css";\nimport { Button } from "@steadyblocks/react";\n\nexport function Save() {\n  return <Button variant="primary">Save changes</Button>;\n}'} />
       <h2 style={{ marginTop: 32 }}>3. Set comfort on the root</h2>
       <CodePanel title="index.html" code={'<html data-sb-palette="level" data-sb-mode="light"\n      data-sb-density="comfortable" data-sb-text-size="standard"\n      data-sb-motion="full">'} />
       <p style={{ marginTop: 16 }}>Next: <A to="/docs/theming" nav={nav}>theming</A>,{' '}
@@ -388,8 +388,9 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
           <tr><th scope="row">Motion</th><td className="mono">full · reduced · none</td><td>Durations 120/200/320ms, reduced, or zero</td></tr>
         </tbody></table></div>
       <p style={{ marginTop: 16 }}>Try every axis live on the <A to="/themes" nav={nav}>themes page</A>. Tokens
-        are planned to export to Figma variables (W3C DTCG / Tokens Studio) from the same source as the CSS.
-        That export is not published yet. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
+        in <code>@steadyblocks/tokens</code> use the <code>--sb-*</code> prefix (this site uses unprefixed aliases
+        internally) and are planned to export to Figma variables (W3C DTCG / Tokens Studio). That export is not
+        published yet. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
       <CodePanel title="tokens.css (excerpt)" code={':root {\n  --sb-surface: #F2F7FC;\n  --sb-accent: #1668C4;\n  --sb-control-height: 44px;\n  --sb-font-scale: 1;\n  --sb-motion-base: 200ms;\n}'} />
     </>),
   },
@@ -421,22 +422,22 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
   agents: {
     title: 'For AI coding agents',
     body: () => (<>
-      <p className="lede">Machine-readable docs for agents. llms.txt is live today; the registry file and MCP
-        config arrive with the first release.</p>
+      <p className="lede">Machine-readable docs for agents. <code>llms.txt</code> is live here; <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> at v0.1.0 (not published to npm yet).</p>
       <ul className="plain">
-        <li>A public <code>registry.json</code> listing the components is planned with the first release.
-          This site's catalogue is generated from the internal registry spec today.</li>
+        <li><code>registry/registry.json</code> in <code>Steadyblocks-ui</code> lists all 66 components, their framework implementations, and their per-component token CSS files.</li>
         <li><code>llms.txt</code> on this site gives agents the planned install shape, token contract and comfort axes.</li>
-        <li>An MCP server config is planned with the first release, exposing component lookup and token values.</li>
-        <li>Agent rule that matters: set comfort attributes on the root, import token CSS once, never hard-code
-          heights, radii or durations that tokens own.</li>
+        <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
+        <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>
       </ul>
-      <CodePanel title="agent instruction (excerpt)" code={'Use @steadyblocks/react components.\nImport "@steadyblocks/tokens/tokens.css" once.\nSet data-sb-palette/density/text-size/motion on <html>.\nDo not hard-code control heights or motion durations.'} />
-      <p style={{ marginTop: 16 }}>Honest scope: agent-readiness is table stakes in 2026, not the headline.
-        The headline is comfort you can measure.</p>
+      <CodePanel title="Agent instruction (excerpt)" code={'Use @steadyblocks/react components.\nImport "@steadyblocks/tokens/tokens.css" once plus each component CSS file.\nSet data-sb-palette/density/text-size/motion on <html>.\nDo not hard-code control heights or motion durations.'} />
+      <p style={{ marginTop: 16 }}>Agent-readiness is table stakes in 2026; the product claim is comfort you can measure.</p>
     </>),
   },
 };
+
+export const DOC_TITLES: Record<string, string> = Object.fromEntries(
+  Object.entries(DOC_PAGES).map(([slug, p]) => [slug, p.title]),
+);
 
 export function DocsIndex({ nav }: { nav: Nav }) {
   return (
@@ -497,7 +498,7 @@ export function DocsPage({ slug, nav }: { slug: string; nav: Nav }) {
 export function Playground({ nav }: { nav: Nav }) {
   const { comfort } = useComfort();
   return (
-    <section className="wrap" style={{ padding: '40px 20px 64px' }}>
+    <section className="wrap page">
       <h1>Playground</h1>
       <p className="lede">The Button, Input, Dialog and Tabs examples below are live token/CSS demos and obey the comfort settings. Worst case worth trying:
         spacious density, larger text, dark mode, then tab through it.</p>
@@ -513,7 +514,7 @@ export function Playground({ nav }: { nav: Nav }) {
         </div>
       </div>
       <h2 style={{ marginTop: 40 }}>Your setting, as code</h2>
-      <CodePanel title="root element" code={comfortCode(comfort)} />
+      <CodePanel title="Root element" code={comfortCode(comfort)} />
       <p style={{ marginTop: 16 }}>Component pages: <A to="/components/button" nav={nav}>Button</A>,{' '}
         <A to="/components/input" nav={nav}>Input</A>, <A to="/components/dialog" nav={nav}>Dialog</A>,{' '}
         <A to="/components/tabs" nav={nav}>Tabs</A>.</p>
@@ -534,7 +535,7 @@ const BLOCKS = [
 
 export function Blocks({ nav }: { nav: Nav }) {
   return (
-    <section className="wrap" style={{ padding: '40px 20px 64px' }}>
+    <section className="wrap page">
       <h1>Blocks</h1>
       <p className="lede">Composed sections built from the free core are planned as a paid layer. None exist yet, none are
         for sale, and no prices are set.</p>
@@ -543,14 +544,14 @@ export function Blocks({ nav }: { nav: Nav }) {
         <tbody>{BLOCKS.map((b) => <tr key={b[0]}><th scope="row">{b[0]}</th><td>{b[1]}</td><td>{b[2]}</td></tr>)}</tbody>
       </table></div>
       <p style={{ marginTop: 20 }}>The core components stay free either way. See{' '}
-        <A to="/pricing" nav={nav}>pricing</A> for the honest split.</p>
+        <A to="/pricing" nav={nav}>pricing</A> for the split.</p>
     </section>
   );
 }
 
 export function Pricing({ nav }: { nav: Nav }) {
   return (
-    <section className="wrap" style={{ padding: '40px 20px 64px' }}>
+    <section className="wrap page">
       <h1>Pricing</h1>
       <p className="lede">Free core. Paid blocks planned. No prices invented before the first release exists.</p>
       <div className="table-scroll"><table className="plan-table">
@@ -571,7 +572,7 @@ export function Pricing({ nav }: { nav: Nav }) {
 
 export function NotFound({ nav }: { nav: Nav }) {
   return (
-    <section className="wrap" style={{ padding: '64px 20px' }}>
+    <section className="wrap page">
       <h1>Page not found</h1>
       <p className="lede">That route does not exist in this build.</p>
       <div className="example-row">

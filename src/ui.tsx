@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 /* SB monogram (Suraj pick 2026-12-27): cyan top bar, interlocking blue arms,
    base follows text colour so it inverts with mode. Geometry: logo-sb assets. */
@@ -31,15 +31,36 @@ export function CodePanel({ title, code }: { title: string; code: string }) {
 
 export function PreviewCode({ preview, code, codeTitle }: { preview: ReactNode; code: string; codeTitle: string }) {
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
+  const id = useId();
+  const previewRef = useRef<HTMLButtonElement>(null);
+  const codeRef = useRef<HTMLButtonElement>(null);
+  function onKey(e: KeyboardEvent) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = tab === 'preview' ? 'code' : 'preview';
+      setTab(next);
+      (next === 'preview' ? previewRef : codeRef).current?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault(); setTab('preview'); previewRef.current?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault(); setTab('code'); codeRef.current?.focus();
+    }
+  }
   return (
     <div>
       <div className="preview-tabs" role="tablist" aria-label="Preview or code">
-        <button type="button" role="tab" aria-selected={tab === 'preview'} onClick={() => setTab('preview')}>Preview</button>
-        <button type="button" role="tab" aria-selected={tab === 'code'} onClick={() => setTab('code')}>Code</button>
+        <button ref={previewRef} id={`${id}-tab-preview`} type="button" role="tab"
+          aria-selected={tab === 'preview'} aria-controls={`${id}-panel`} tabIndex={tab === 'preview' ? 0 : -1}
+          onClick={() => setTab('preview')} onKeyDown={onKey}>Preview</button>
+        <button ref={codeRef} id={`${id}-tab-code`} type="button" role="tab"
+          aria-selected={tab === 'code'} aria-controls={`${id}-panel`} tabIndex={tab === 'code' ? 0 : -1}
+          onClick={() => setTab('code')} onKeyDown={onKey}>Code</button>
       </div>
-      {tab === 'preview'
-        ? <div className="preview-box" style={{ borderRadius: '0 var(--radius-surface) var(--radius-surface) var(--radius-surface)' }}>{preview}</div>
-        : <CodePanel title={codeTitle} code={code} />}
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`}>
+        {tab === 'preview'
+          ? <div className="preview-box" style={{ borderRadius: '0 var(--radius-surface) var(--radius-surface) var(--radius-surface)' }}>{preview}</div>
+          : <CodePanel title={codeTitle} code={code} />}
+      </div>
     </div>
   );
 }
@@ -74,38 +95,40 @@ export function ButtonExamples() {
 }
 
 export function InputExamples() {
+  const uid = useId();
   const [email, setEmail] = useState('');
   const [touched, setTouched] = useState(false);
   const invalid = touched && email.length > 0 && !email.includes('@');
   return (
     <form noValidate onSubmit={(e) => e.preventDefault()} style={{ maxWidth: 440 }}>
       <div className="field">
-        <label htmlFor="ex-email">Email</label>
-        <input id="ex-email" className="input" type="email" autoComplete="email" placeholder="you@company.com"
+        <label htmlFor={`${uid}-email`}>Email</label>
+        <input id={`${uid}-email`} className="input" type="email" autoComplete="email" placeholder="you@company.com"
           value={email} aria-invalid={invalid || undefined}
-          aria-describedby={invalid ? 'ex-email-error' : 'ex-email-hint'}
+          aria-describedby={invalid ? `${uid}-email-error` : `${uid}-email-hint`}
           onChange={(e) => setEmail(e.target.value)} onBlur={() => setTouched(true)} />
         {invalid
-          ? <span className="error" id="ex-email-error" role="alert">Enter an email with an @ sign.</span>
-          : <span className="hint" id="ex-email-hint">We send the receipt here. Try typing without an @.</span>}
+          ? <span className="error" id={`${uid}-email-error`} role="alert">Enter an email with an @ sign.</span>
+          : <span className="hint" id={`${uid}-email-hint`}>We send the receipt here. Try typing without an @.</span>}
       </div>
       <div className="field">
-        <label htmlFor="ex-name">Full name (readonly)</label>
-        <input id="ex-name" className="input" defaultValue="Alex Morgan" readOnly />
+        <label htmlFor={`${uid}-name`}>Full name (readonly)</label>
+        <input id={`${uid}-name`} className="input" defaultValue="Alex Morgan" readOnly />
       </div>
       <div className="field">
-        <label htmlFor="ex-disabled">Invite code (disabled)</label>
-        <input id="ex-disabled" className="input" defaultValue="Not available yet" disabled />
+        <label htmlFor={`${uid}-disabled`}>Invite code (disabled)</label>
+        <input id={`${uid}-disabled`} className="input" defaultValue="Not available yet" disabled />
       </div>
       <div className="check-row">
-        <input id="ex-check" type="checkbox" />
-        <label htmlFor="ex-check">Email me when the first release ships</label>
+        <input id={`${uid}-check`} type="checkbox" />
+        <label htmlFor={`${uid}-check`}>Email me when the first release ships</label>
       </div>
     </form>
   );
 }
 
 export function DialogExample() {
+  const uid = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const [result, setResult] = useState('');
   return (
@@ -114,11 +137,11 @@ export function DialogExample() {
         <button className="btn btn-primary" type="button" onClick={() => ref.current?.showModal()}>Open dialog</button>
         <span className="muted" aria-live="polite">{result}</span>
       </div>
-      <dialog ref={ref} className="sb-dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc"
+      <dialog ref={ref} className="sb-dialog" aria-labelledby={`${uid}-title`} aria-describedby={`${uid}-desc`}
         onClose={() => setResult('Dialog closed. Focus returned to the button.')}>
         <div className="dialog-body">
-          <h3 id="dlg-title">Delete this draft?</h3>
-          <p id="dlg-desc" className="muted">The draft and its settings are removed. This cannot be undone. Press Esc to cancel.</p>
+          <h3 id={`${uid}-title`}>Delete this draft?</h3>
+          <p id={`${uid}-desc`} className="muted">The draft and its settings are removed. This cannot be undone. Press Esc to cancel.</p>
           <div className="dialog-actions">
             <button className="btn btn-secondary" type="button" onClick={() => ref.current?.close()}>Keep draft</button>
             <button className="btn btn-danger" type="button" onClick={() => { setResult('Draft deleted (demo only).'); ref.current?.close(); }}>Delete draft</button>
@@ -170,22 +193,22 @@ export function TabsExample() {
 export const RICH_EXAMPLES: Record<string, { preview: () => ReactNode; code: string; usage: string }> = {
   button: {
     preview: () => <ButtonExamples />,
-    code: `import { Button } from "@steadyblocks/react";\n\n<Button variant="primary">Save changes</Button>\n<Button variant="secondary">Cancel</Button>\n<Button variant="ghost">Skip for now</Button>\n<Button variant="danger">Delete</Button>`,
+    code: `import { Button } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/button.css";\n\n<Button variant="primary">Save changes</Button>\n<Button variant="secondary">Cancel</Button>\n<Button variant="ghost">Skip for now</Button>\n<Button variant="danger">Delete</Button>`,
     usage: `<Button variant="primary" size="md" loading={saving}>\n  Save changes\n</Button>`,
   },
   input: {
     preview: () => <InputExamples />,
-    code: `import { Field, Input } from "@steadyblocks/react";\n\n<Field label="Email" hint="We send the receipt here.">\n  <Input type="email" autoComplete="email" />\n</Field>`,
-    usage: `<Input type="email" invalid={Boolean(error)} aria-describedby="email-error" />`,
+    code: `import { Input } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/input.css";\n\n<Input\n  label="Email"\n  type="email"\n  autoComplete="email"\n  required\n  description="Work email only."\n  error={error}\n/>`,
+    usage: `<Input label="Email" type="email" error={error} required />`,
   },
   dialog: {
     preview: () => <DialogExample />,
-    code: `import { Dialog } from "@steadyblocks/react";\n\n<Dialog>\n  <Dialog.Trigger>Open dialog</Dialog.Trigger>\n  <Dialog.Content>\n    <Dialog.Title>Delete this draft?</Dialog.Title>\n    <Dialog.Description>This cannot be undone.</Dialog.Description>\n    <Dialog.Close>Keep draft</Dialog.Close>\n  </Dialog.Content>\n</Dialog>`,
-    usage: `<Dialog open={open} onOpenChange={setOpen}>…</Dialog>`,
+    code: `import { Button, Dialog } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/dialog.css";\nimport "@steadyblocks/tokens/button.css";\n\n<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  title="Delete this draft?"\n  description="This cannot be undone."\n  footer={<>\n    <Button variant="secondary" onClick={() => setOpen(false)}>Keep draft</Button>\n    <Button variant="danger" onClick={remove}>Delete draft</Button>\n  </>}\n>\n  <p>Draft settings are removed too.</p>\n</Dialog>`,
+    usage: `<Dialog open={open} onClose={() => setOpen(false)} title="Delete this draft?">…</Dialog>`,
   },
   tabs: {
     preview: () => <TabsExample />,
-    code: `import { Tabs } from "@steadyblocks/react";\n\n<Tabs defaultValue="overview">\n  <Tabs.List>\n    <Tabs.Trigger value="overview">Overview</Tabs.Trigger>\n    <Tabs.Trigger value="keyboard">Keyboard</Tabs.Trigger>\n  </Tabs.List>\n  <Tabs.Content value="overview">…</Tabs.Content>\n</Tabs>`,
+    code: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/disclosure.css";\n\n<Tabs defaultValue="overview">\n  <TabsList label="Steadyblocks summary">\n    <TabsTrigger value="overview">Overview</TabsTrigger>\n    <TabsTrigger value="keyboard">Keyboard</TabsTrigger>\n  </TabsList>\n  <TabsContent value="overview">…</TabsContent>\n  <TabsContent value="keyboard">…</TabsContent>\n</Tabs>`,
     usage: `<Tabs value={tab} onValueChange={setTab}>…</Tabs>`,
   },
 };

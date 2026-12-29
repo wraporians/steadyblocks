@@ -10,10 +10,24 @@ export type Comfort = {
 
 const DEFAULTS: Comfort = { palette: 'level', mode: 'light', density: 'comfortable', textSize: 'standard', motion: 'full' };
 
+const PALETTES = new Set<Comfort['palette']>(['level', 'harbour', 'graphite', 'kiln']);
+const MODES = new Set<Comfort['mode']>(['light', 'dark']);
+const DENSITIES = new Set<Comfort['density']>(['compact', 'comfortable', 'spacious']);
+const TEXT_SIZES = new Set<Comfort['textSize']>(['standard', 'large', 'larger']);
+const MOTIONS = new Set<Comfort['motion']>(['full', 'reduced', 'none']);
+
 function initial(): Comfort {
   try {
     const saved = JSON.parse(localStorage.getItem('sb-comfort') || 'null');
-    if (saved) return { ...DEFAULTS, ...saved };
+    if (saved && typeof saved === 'object') {
+      return {
+        palette: PALETTES.has(saved.palette) ? saved.palette : DEFAULTS.palette,
+        mode: MODES.has(saved.mode) ? saved.mode : DEFAULTS.mode,
+        density: DENSITIES.has(saved.density) ? saved.density : DEFAULTS.density,
+        textSize: TEXT_SIZES.has(saved.textSize) ? saved.textSize : DEFAULTS.textSize,
+        motion: MOTIONS.has(saved.motion) ? saved.motion : DEFAULTS.motion,
+      };
+    }
   } catch { /* fall through */ }
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return { ...DEFAULTS, mode: 'dark' };
@@ -56,7 +70,7 @@ function Seg<T extends string>(props: {
   return (
     <fieldset className="comfort-group">
       <legend>{props.label}</legend>
-      <div className="seg" role="group" aria-label={props.label}>
+      <div className="seg">
         {props.options.map((o) => (
           <button key={o.value} type="button" aria-pressed={props.value === o.value} onClick={() => props.onChange(o.value)}>
             {o.label}

@@ -24,11 +24,11 @@ try {
   var s = JSON.parse(localStorage.getItem('sb-comfort') || 'null');
   var d = document.documentElement;
   if (s) {
-    if (s.palette) d.dataset.sbPalette = s.palette;
-    if (s.mode) d.dataset.sbMode = s.mode;
-    if (s.density) d.dataset.sbDensity = s.density;
-    if (s.textSize) d.dataset.sbTextSize = s.textSize;
-    if (s.motion) d.dataset.sbMotion = s.motion;
+    if (/^(level|harbour|graphite|kiln)$/.test(s.palette)) d.dataset.sbPalette = s.palette;
+    if (/^(light|dark)$/.test(s.mode)) d.dataset.sbMode = s.mode;
+    if (/^(compact|comfortable|spacious)$/.test(s.density)) d.dataset.sbDensity = s.density;
+    if (/^(standard|large|larger)$/.test(s.textSize)) d.dataset.sbTextSize = s.textSize;
+    if (/^(full|reduced|none)$/.test(s.motion)) d.dataset.sbMotion = s.motion;
   } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
     d.dataset.sbMode = 'dark';
   }
@@ -37,7 +37,7 @@ try {
 </head>
 <body>
 <div id="root"></div>
-<noscript><p style="font-family:sans-serif;padding:2rem">Steadyblocks site needs JavaScript for the live comfort bench. The library itself is pre-release; see github.com/wraporians/steadyblocks.</p></noscript>
+<noscript><p style="font-family:sans-serif;padding:2rem">Steadyblocks site needs JavaScript for the live comfort bench. The library itself is pre-release; see github.com/wraporians/Steadyblocks-ui.</p></noscript>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
