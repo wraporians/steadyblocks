@@ -21,7 +21,7 @@ function Bench({ nav }: { nav: Nav }) {
     <div className="bench">
       <div className="bench-scene">
         <h3>Book a fitting</h3>
-        <p className="muted small">A real form built from the components below. Change density, text size or motion and watch it settle.</p>
+        <p className="muted small">A working form using the site's token-driven CSS classes (the library packages are pre-release). Change density, text size or motion and watch it settle.</p>
         <form onSubmit={(e) => { e.preventDefault(); setDone(name ? `Booked ${slot} for ${name} (demo).` : `Booked ${slot} (demo).`); }}>
           <div className="field">
             <label htmlFor="bench-name">Name</label>
@@ -61,8 +61,11 @@ const RECEIPTS: [string, string, string, string][] = [
   ['Level light', '14.59', '6.99', '5.11'],
   ['Level dark', '15.84', '9.47', '7.68'],
   ['Harbour light', '15.29', '7.19', '6.63'],
-  ['Graphite light', '16.30', '7.82', '5.38 (focus)'],
+  ['Harbour dark', '15.21', '9.22', '8.04'],
+  ['Graphite light', '16.30', '7.82', '5.38'],
+  ['Graphite dark', '15.39', '9.13', '8.43'],
   ['Kiln light', '15.82', '7.97', '5.87'],
+  ['Kiln dark', '15.08', '8.51', '7.61'],
 ];
 
 export function Home({ nav }: { nav: Nav }) {
@@ -72,8 +75,8 @@ export function Home({ nav }: { nav: Nav }) {
         <h1>UI components that stay comfortable to use.</h1>
         <p className="lede">
           Steadyblocks is a component library for React, Vue and React Native. Density, text size and motion
-          are theme settings, and every component obeys them. Contrast and keyboard behaviour are published
-          as receipts, not promised in prose.
+          are theme settings the components are built to obey. Contrast ratios are computed from the tokens
+          and published below; keyboard behaviour is documented on the live-example pages.
         </p>
         <div className="hero-actions">
           <A to="/components" nav={nav} className="btn btn-primary">Browse 66 components</A>
@@ -89,9 +92,9 @@ export function Home({ nav }: { nav: Nav }) {
           <div>
             <h2 id="receipts-h">Receipts, computed from the tokens</h2>
             <p>
-              Every palette clears WCAG AA for body text, helper text and focus. Muted text clears AAA on the
-              surface in all eight palette and mode combinations, because helper text is what the comfort
-              settings exist for. Full table on the <A to="/themes" nav={nav}>themes page</A>.
+              Across all eight palette and mode combinations, body text measures at least 14.59:1, muted
+              helper text at least 6.99:1, and accent/focus at least 5.11:1 against the surface — WCAG AA
+              throughout, AAA for body text. The table is the full set.
             </p>
             <p className="muted">
               Pre-release honesty: Steadyblocks is not on npm yet. The catalogue, themes and docs here are the
@@ -101,7 +104,7 @@ export function Home({ nav }: { nav: Nav }) {
           <div className="table-scroll">
             <table>
               <caption className="small muted" style={{ textAlign: 'left', paddingBottom: 8 }}>Contrast ratios (WCAG 2.x), computed 2026-12-27</caption>
-              <thead><tr><th scope="col">Palette</th><th scope="col">Text</th><th scope="col">Muted</th><th scope="col">Accent</th></tr></thead>
+              <thead><tr><th scope="col">Palette</th><th scope="col">Text</th><th scope="col">Muted</th><th scope="col">Accent / focus</th></tr></thead>
               <tbody>
                 {RECEIPTS.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}:1</td><td>{r[2]}:1</td><td>{r[3]}:1</td></tr>)}
               </tbody>
@@ -113,16 +116,16 @@ export function Home({ nav }: { nav: Nav }) {
       <hr className="datum wrap" aria-hidden="true" />
 
       <section className="block wrap" aria-labelledby="spec-h">
-        <h2 id="spec-h">What ships</h2>
+        <h2 id="spec-h">What exists, what is planned</h2>
         <div className="table-scroll">
           <table>
             <tbody>
-              <tr><th scope="row">Catalogue</th><td>66 components, one spec across React, Vue and React Native. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
+              <tr><th scope="row">Catalogue</th><td>66 components in the registry spec for React, Vue and React Native; 4 have live examples on this site so far. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
               <tr><th scope="row">Comfort axes</th><td>Density (36 / 44 / 52px controls), text size (100 / 112.5 / 125%), motion (full / reduced / none), four palettes, light and dark.</td></tr>
-              <tr><th scope="row">Accessibility</th><td>Keyboard map and ARIA pattern per component, focus ring with its own guaranteed-contrast token, forced-colors support.</td></tr>
-              <tr><th scope="row">Agents</th><td>Registry, llms.txt and MCP config so AI coding tools install components correctly. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
+              <tr><th scope="row">Accessibility</th><td>Keyboard maps documented for the live-example components (Button, Input, Dialog, Tabs); the rest are release-gate work. Focus ring has its own token; forced-colors support in the token CSS.</td></tr>
+              <tr><th scope="row">Agents</th><td>llms.txt is live on this site. A public registry.json and MCP config are planned with the first release. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
               <tr><th scope="row">Blocks</th><td>Composed sections are planned as a paid layer. The core catalogue stays free. <A to="/blocks" nav={nav}>Blocks</A> and <A to="/pricing" nav={nav}>pricing</A>.</td></tr>
-              <tr><th scope="row">Install (planned)</th><td><code>npm install @steadyblocks/react @steadyblocks/tokens</code> — package names reserved in the plan, not published yet.</td></tr>
+              <tr><th scope="row">Install (planned)</th><td><code>npm install @steadyblocks/react @steadyblocks/tokens</code> — planned package names, not published yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -142,7 +145,7 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
   return (
     <section className="wrap" style={{ padding: '40px 20px 64px' }}>
       <h1>Components</h1>
-      <p className="lede">66 components, one spec for React, Vue and React Native. Button, Input, Dialog and Tabs
+      <p className="lede">66 components in the registry spec for React, Vue and React Native. Button, Input, Dialog and Tabs
         have live examples today; the rest show their registry spec while examples are written.</p>
       <div className="catalogue-tools">
         <div className="field search" style={{ margin: 0 }}>
@@ -228,8 +231,8 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
             <div className="pending">
               <h3>Live example pending</h3>
               <p style={{ margin: 0 }}>
-                {entry.name} is implemented in the registry ({entry.frameworks.join(', ')}), but its interactive
-                example page is not written yet. The spec, install and usage below are real; no demo is faked.
+                {entry.name} is listed in the registry spec ({entry.frameworks.join(', ')}), but its interactive
+                example page is not written yet, and no demo is faked. Install and usage below show the planned shape.
                 Button, Input, Dialog and Tabs show the finished page shape.
               </p>
             </div>
@@ -247,8 +250,8 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
         <h2 style={{ marginTop: 40 }}>Comfort behaviour</h2>
         <p>
           {entry.name} reads control height, padding, gap, font scale and motion duration from the comfort
-          tokens. Change density, text size or motion in the header and the preview above obeys — that is the
-          contract every one of the 66 components is held to, checked in the comfort matrix before release.
+          tokens. That is the contract the 66 registry components are built to; the live examples above prove it
+          for Button, Input, Dialog and Tabs, and the comfort matrix check is a release gate for the rest.
         </p>
 
         <h2 style={{ marginTop: 40 }}>Keyboard</h2>
@@ -291,10 +294,10 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
 /* ---------------- Themes ---------------- */
 
 const PALETTES = [
-  { id: 'level', name: 'Level', job: 'Default. Logo blue on navy-tinted paper; the brand colour.', light: ['#F2F7FC', '#FFFFFF', '#1668C4', '#16233A'], dark: ['#0E1626', '#16233A', '#2DB4F2', '#E8F1FA'], receipt: 'Text 14.59:1, muted 6.99:1, accent 5.11:1 (light)' },
-  { id: 'harbour', name: 'Harbour', job: 'Petrol blue for data-heavy, clinical and finance-adjacent products where green reads as success.', light: ['#F3F6F8', '#FFFFFF', '#0B5E7E', '#12202A'], dark: ['#0B141A', '#14212B', '#45B7DE', '#DFEAF1'], receipt: 'Text 15.29:1, muted 7.19:1, accent 6.63:1 (light)' },
-  { id: 'graphite', name: 'Graphite', job: 'Ink accent with a blue focus ring, for teams whose brand colour lives elsewhere. Proof focus is not accent.', light: ['#F5F6F7', '#FFFFFF', '#232A32', '#16191D'], dark: ['#101215', '#1A1D21', '#E6E9EC', '#E6E9EC'], receipt: 'Text 16.30:1, muted 7.82:1, focus 5.38:1 (light)' },
-  { id: 'kiln', name: 'Kiln', job: 'Fired clay for consumer and editorial products. Warm without yellow.', light: ['#F8F5F3', '#FFFFFF', '#A83A22', '#261814'], dark: ['#17100D', '#221814', '#F08A5D', '#F0E4DC'], receipt: 'Text 15.82:1, muted 7.97:1, accent 5.87:1 (light)' },
+  { id: 'level', name: 'Level', job: 'Default. Logo blue on navy-tinted paper; the brand colour.', light: ['#F2F7FC', '#FFFFFF', '#1668C4', '#16233A'], dark: ['#0E1626', '#16233A', '#2DB4F2', '#E8F1FA'], receipt: 'Light text 14.59:1, muted 6.99:1, accent 5.11:1 · Dark text 15.84:1, muted 9.47:1, accent 7.68:1' },
+  { id: 'harbour', name: 'Harbour', job: 'Petrol blue for data-heavy, clinical and finance-adjacent products where green reads as success.', light: ['#F3F6F8', '#FFFFFF', '#0B5E7E', '#12202A'], dark: ['#0B141A', '#14212B', '#45B7DE', '#DFEAF1'], receipt: 'Light text 15.29:1, muted 7.19:1, accent 6.63:1 · Dark text 15.21:1, muted 9.22:1, accent 8.04:1' },
+  { id: 'graphite', name: 'Graphite', job: 'Ink accent with a blue focus ring, for teams whose brand colour lives elsewhere. Proof focus is not accent.', light: ['#F5F6F7', '#FFFFFF', '#232A32', '#16191D'], dark: ['#101215', '#1A1D21', '#E6E9EC', '#E6E9EC'], receipt: 'Light text 16.30:1, muted 7.82:1, focus 5.38:1 · Dark text 15.39:1, muted 9.13:1, focus 8.43:1' },
+  { id: 'kiln', name: 'Kiln', job: 'Fired clay for consumer and editorial products. Warm without yellow.', light: ['#F8F5F3', '#FFFFFF', '#A83A22', '#261814'], dark: ['#17100D', '#221814', '#F08A5D', '#F0E4DC'], receipt: 'Light text 15.82:1, muted 7.97:1, accent 5.87:1 · Dark text 15.08:1, muted 8.51:1, accent 7.61:1' },
 ] as const;
 
 export function Themes({ nav }: { nav: Nav }) {
@@ -341,8 +344,8 @@ export function Themes({ nav }: { nav: Nav }) {
       <p>Semantic tokens only: <code>surface</code>, <code>surface-raised</code>, <code>surface-sunken</code>,{' '}
         <code>text</code>, <code>muted</code>, <code>border</code> (decorative), <code>border-strong</code> (control
         boundary, clears 3:1), <code>accent</code>, <code>accent-hover</code>, <code>on-accent</code>,{' '}
-        <code>focus</code>, plus status colours always paired with text or icon. Figma variables export from the
-        same source in W3C DTCG format. Details in <A to="/docs/theming" nav={nav}>theming docs</A>.</p>
+        <code>focus</code>, plus status colours always paired with text or icon. A Figma variables export
+        (W3C DTCG) is planned from the same source; it is not published yet. Details in <A to="/docs/theming" nav={nav}>theming docs</A>.</p>
       <CodePanel title="current setting" code={comfortCode(comfort)} />
     </section>
   );
@@ -377,27 +380,28 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
         <tbody>
           <tr><th scope="row">Palette</th><td className="mono">level · harbour · graphite · kiln</td><td>Colour tokens, light and dark</td></tr>
           <tr><th scope="row">Density</th><td className="mono">compact · comfortable · spacious</td><td>Control height 36 / 44 / 52px, padding, gap</td></tr>
-          <tr><th scope="row">Text size</th><td className="mono">standard · large · larger</td><td>Font scale 1 / 1.125 / 1.25 on every component</td></tr>
+          <tr><th scope="row">Text size</th><td className="mono">standard · large · larger</td><td>Font scale 1 / 1.125 / 1.25 for token-driven components</td></tr>
           <tr><th scope="row">Motion</th><td className="mono">full · reduced · none</td><td>Durations 120/200/320ms, reduced, or zero</td></tr>
         </tbody></table></div>
       <p style={{ marginTop: 16 }}>Try every axis live on the <A to="/themes" nav={nav}>themes page</A>. Tokens
-        export to Figma variables (W3C DTCG / Tokens Studio) from the same source as the CSS, so design and
-        code values match. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
+        are planned to export to Figma variables (W3C DTCG / Tokens Studio) from the same source as the CSS.
+        That export is not published yet. <code>prefers-reduced-motion</code> overrides the motion axis to none.</p>
       <CodePanel title="tokens.css (excerpt)" code={':root {\n  --sb-surface: #F2F7FC;\n  --sb-accent: #1668C4;\n  --sb-control-height: 44px;\n  --sb-font-scale: 1;\n  --sb-motion-base: 200ms;\n}'} />
     </>),
   },
   accessibility: {
     title: 'Accessibility',
     body: (nav) => (<>
-      <p className="lede">Keyboard maps, contrast receipts and target floors, published per component.</p>
+      <p className="lede">Contrast receipts for every palette, keyboard maps for the live-example components, and target floors.</p>
       <ul className="plain">
-        <li><strong>Contrast:</strong> body text above 15:1, muted helper text above 7:1, accent and focus above
-          5.3:1 in every palette and mode. Control boundaries (<code>border-strong</code>) clear 3:1; decorative
+        <li><strong>Contrast:</strong> measured against the surface across all eight palette/mode combinations:
+          body text at least 14.59:1, muted helper text at least 6.99:1, accent/focus at least 5.11:1.
+          Control boundaries (<code>border-strong</code>) measure at least 3.25:1; decorative
           hairlines are never the only boundary.</li>
         <li><strong>Focus:</strong> 2px ring in a dedicated focus token (blue in Graphite, where accent is ink),
           2px offset, forced-colors aware.</li>
-        <li><strong>Keyboard:</strong> every interactive component documents its keys on its page, following the
-          WAI-ARIA pattern. Start with <A to="/components/dialog" nav={nav}>Dialog</A> and{' '}
+        <li><strong>Keyboard:</strong> Button, Input, Dialog and Tabs document their keys on their pages,
+          following the WAI-ARIA pattern; documenting the remaining components is release-gate work. Start with <A to="/components/dialog" nav={nav}>Dialog</A> and{' '}
           <A to="/components/tabs" nav={nav}>Tabs</A> and use only the keyboard.</li>
         <li><strong>Targets:</strong> 36px floor at compact density, 44px comfortable, 52px spacious; React
           Native keeps a 44px minimum.</li>
@@ -413,12 +417,12 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
   agents: {
     title: 'For AI coding agents',
     body: () => (<>
-      <p className="lede">A registry and machine-readable docs so an agent installs the right component, with the
-        right tokens, the first time.</p>
+      <p className="lede">Machine-readable docs for agents. llms.txt is live today; the registry file and MCP
+        config arrive with the first release.</p>
       <ul className="plain">
-        <li><code>registry.json</code> lists all 66 components with variants, sizes, states and per-framework
-          packages. This site's catalogue is generated from it.</li>
-        <li><code>llms.txt</code> gives agents the install shape, token contract and comfort axes in one file.</li>
+        <li>A public <code>registry.json</code> listing all 66 components is planned with the first release.
+          This site's catalogue is generated from the internal registry spec today.</li>
+        <li><code>llms.txt</code> on this site gives agents the planned install shape, token contract and comfort axes.</li>
         <li>An MCP server config is planned with the first release, exposing component lookup and token values.</li>
         <li>Agent rule that matters: set comfort attributes on the root, import token CSS once, never hard-code
           heights, radii or durations that tokens own.</li>
@@ -491,7 +495,7 @@ export function Playground({ nav }: { nav: Nav }) {
   return (
     <section className="wrap" style={{ padding: '40px 20px 64px' }}>
       <h1>Playground</h1>
-      <p className="lede">Every control below is live and obeys the comfort settings. Worst case worth trying:
+      <p className="lede">The Button, Input, Dialog and Tabs examples below are live token/CSS demos and obey the comfort settings. Worst case worth trying:
         spacious density, larger text, dark mode, then tab through it.</p>
       <div className="notice"><ComfortControls /></div>
       <div className="spec-grid">
@@ -528,8 +532,8 @@ export function Blocks({ nav }: { nav: Nav }) {
   return (
     <section className="wrap" style={{ padding: '40px 20px 64px' }}>
       <h1>Blocks</h1>
-      <p className="lede">Composed sections built from the free core, so a screen ships in an afternoon instead
-        of a week. Blocks are the planned paid layer; none are for sale yet and no prices are set.</p>
+      <p className="lede">Composed sections built from the free core are planned as a paid layer. None exist yet, none are
+        for sale, and no prices are set.</p>
       <div className="table-scroll"><table>
         <thead><tr><th scope="col">Block</th><th scope="col">What it contains</th><th scope="col">Status</th></tr></thead>
         <tbody>{BLOCKS.map((b) => <tr key={b[0]}><th scope="row">{b[0]}</th><td>{b[1]}</td><td>{b[2]}</td></tr>)}</tbody>
@@ -549,14 +553,13 @@ export function Pricing({ nav }: { nav: Nav }) {
         <thead><tr><th scope="col"></th><th scope="col">Core library</th><th scope="col">Blocks</th></tr></thead>
         <tbody>
           <tr><td>Price</td><td>Free</td><td>Planned, not set</td></tr>
-          <tr><td>Includes</td><td>66 components, 4 palettes, comfort axes, docs, registry, agent files</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
-          <tr><td>Licence</td><td>Open source licence to be confirmed at publish</td><td>Commercial licence, unit (per developer or per team) to be decided with first users</td></tr>
+          <tr><td>Includes</td><td>66 registry components, 4 palettes, comfort axes, docs, llms.txt</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
+          <tr><td>Licence</td><td>MIT (repository licence)</td><td>Commercial licence, unit (per developer or per team) to be decided with first users</td></tr>
           <tr><td>Status</td><td>Pre-release, not on npm yet</td><td>Planned after core release</td></tr>
         </tbody></table></div>
       <div className="notice">
-        <p style={{ margin: 0 }}>Why this shape: competitors gate data grids per developer or sell block packs
-        one-time. Steadyblocks will not gate the core catalogue, comfort axes or accessibility receipts.
-        Anything paid is composed sections that save assembly time. <A to="/blocks" nav={nav}>See planned blocks</A>.</p>
+        <p style={{ margin: 0 }}>Why this shape: the core catalogue, comfort axes and accessibility receipts stay free under MIT.
+        Anything paid would be composed sections, decided with first users. <A to="/blocks" nav={nav}>See planned blocks</A>.</p>
       </div>
     </section>
   );

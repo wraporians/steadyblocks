@@ -25,6 +25,9 @@ ok(css.includes('prefers-reduced-motion'), 'reduced-motion fallback present');
 const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
 ok(pages.includes('not on npm yet'), 'honest pre-release copy present');
 ok(!/\$\d/.test(pages), 'no invented prices in pages');
+for (const banned of ['clears AAA','above 15:1','every component obeys','What ships','afternoon instead','to be confirmed at publish','real form built from'])
+  ok(!pages.includes(banned), `P0 copy-truth ban absent: ${banned}`);
+ok(pages.includes('Harbour dark') && pages.includes('Kiln dark'), 'all 8 contrast receipts published');
 
 const dist = join(root, 'dist');
 ok(existsSync(join(dist, 'index.html')), 'dist/index.html exists (run npm run build first)');

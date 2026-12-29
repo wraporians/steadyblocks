@@ -73,8 +73,8 @@ export function matchRoute(path: string): { pattern: string; params: Record<stri
 }
 
 const META: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a UI component library for React, Vue and React Native. Density, text size and motion are theme settings every component obeys, with contrast and keyboard receipts.' },
-  '/components': { title: 'Components — Steadyblocks', description: 'All 66 Steadyblocks components, one spec across React, Vue and React Native. Search the catalogue.' },
+  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a UI component library for React, Vue and React Native. Pre-release UI components for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
+  '/components': { title: 'Components — Steadyblocks', description: '66 Steadyblocks registry components for React, Vue and React Native; 4 live examples so far.' },
   '/themes': { title: 'Themes — Steadyblocks', description: 'Four palettes, light and dark, with computed contrast receipts and live comfort axes: density, text size, motion.' },
   '/docs': { title: 'Docs — Steadyblocks', description: 'Getting started, theming, accessibility and agent docs for Steadyblocks.' },
   '/playground': { title: 'Playground — Steadyblocks', description: 'Button, Input, Dialog and Tabs together under live comfort controls.' },
@@ -89,7 +89,7 @@ export function applyMeta(path: string, componentName?: string) {
   const comp = path.match(/^\/components\/([a-z0-9-]+)$/);
   const doc = path.match(/^\/docs\/([a-z-]+)$/);
   const meta = META[path] ?? (comp
-    ? { title: `${componentName ?? comp[1]} — Steadyblocks component`, description: `${componentName ?? comp[1]} component: preview, code, comfort behaviour, keyboard and accessibility contract.` }
+    ? { title: `${componentName ?? comp[1]} — Steadyblocks component`, description: `${componentName ?? comp[1]} component: registry spec, planned install shape and comfort contract.` }
     : doc
       ? { title: `${doc[1].replace(/-/g, ' ')} — Steadyblocks docs`, description: `Steadyblocks documentation: ${doc[1].replace(/-/g, ' ')}.` }
       : { title: 'Not found — Steadyblocks', description: 'This Steadyblocks page does not exist.' });

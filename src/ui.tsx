@@ -44,7 +44,7 @@ export function PreviewCode({ preview, code, codeTitle }: { preview: ReactNode; 
   );
 }
 
-/* ---- Real component examples (dogfooded, comfort tokens drive size/motion) ---- */
+/* ---- Token/CSS demos of Button/Input/Dialog/Tabs (library packages pre-release; not imports) ---- */
 
 export function ButtonExamples() {
   const [loading, setLoading] = useState(false);
@@ -91,7 +91,7 @@ export function InputExamples() {
       </div>
       <div className="field">
         <label htmlFor="ex-name">Full name (readonly)</label>
-        <input id="ex-name" className="input" defaultValue="Suraj Sanwal" readOnly />
+        <input id="ex-name" className="input" defaultValue="Alex Morgan" readOnly />
       </div>
       <div className="field">
         <label htmlFor="ex-disabled">Invite code (disabled)</label>
@@ -133,9 +133,9 @@ export function DialogExample() {
 }
 
 const TAB_DATA = [
-  { id: 'overview', label: 'Overview', body: 'Density, text size and motion are set once on the root element. Every component reads the same tokens.' },
+  { id: 'overview', label: 'Overview', body: 'Density, text size and motion are set once on the root element. Token-driven components read the same tokens.' },
   { id: 'keyboard', label: 'Keyboard', body: 'Left and right arrows move between tabs. Home and End jump to the first and last tab. Tab moves into the panel.' },
-  { id: 'receipts', label: 'Receipts', body: 'Contrast ratios and keyboard maps are published per palette and component, computed from the token source.' },
+  { id: 'receipts', label: 'Receipts', body: 'Contrast ratios are computed per palette from the token source; keyboard maps cover the live-example components.' },
 ];
 
 export function TabsExample() {
