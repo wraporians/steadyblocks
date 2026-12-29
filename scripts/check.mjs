@@ -81,5 +81,14 @@ ok(comfortSrc.includes('role="group"') && comfortSrc.includes('aria-label={props
 const pagesSrc = readFileSync(join(root,'src/pages.tsx'),'utf8');
 ok(pagesSrc.includes('border-strong 3.33:1'), 'Kiln dark border receipt regenerated');
 ok(css.includes('.docs article{order:-1}') && css.includes('.comp-nav:not(.open)'), 'mobile article first, sidebar collapsed');
+// Live-review regressions (2026-12-29): menu cascade, mode toggle semantics,
+// copy-button target, compact height arithmetic, pending boilerplate, llms link.
+ok(css.includes('.tool-btn.menu-toggle{display:none}') && css.includes('.tool-btn.menu-toggle{display:inline-flex}'), 'menu toggle hidden on desktop, shown mobile (specificity beats .tool-btn)');
+ok(!app.includes("aria-pressed={comfort.mode") && app.includes('Switch to light mode'), 'mode toggle is action-labelled, no aria-pressed mismatch');
+ok(/\.code-head button\{[^}]*min-height:44px/.test(css), 'copy button min-height 44px');
+ok(/\.btn\{[^}]*line-height:1\.2/.test(css), 'btn line-height keeps compact at 36px floor');
+ok(!data.includes('Spec below is from the registry'), 'no pending boilerplate claiming spec below on index rows');
+ok(pagesSrc.includes('href="/llms.txt"'), 'llms.txt is a link on agents page');
+ok(app.includes("padding: '12px 16px 16px'"), 'search dialog footer clear of results');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);

@@ -22,7 +22,7 @@ npm install
 npm run dev      # local dev
 npm run build    # tsc + vite build + dist/sitemap.xml (77 subroutes)
 npm run preview  # serve dist/
-npm run check    # 44 checks: catalogue, axes, SPA fallback, NFR budgets/headers
+npm run check    # 62 checks: catalogue, axes, SPA fallback, NFR budgets/headers
 ```
 
 ## Routes
@@ -58,7 +58,7 @@ counts.
 
 ## QA status — read this
 
-Build passes (`tsc` clean), `npm run check` passes 44/44. Screenshot QA done
+Build passes (`tsc` clean), `npm run check` passes 62/62 (2026-12-29 live-review fixes: desktop Menu cascade, mode-toggle aria, 44px copy button, compact 36px floor, pending-page conditional copy, llms.txt link, search footer spacing). Screenshot QA done
 2026-12-27 with Chrome Headless Shell 149 (Playwright route interception
 serving `dist/`; loopback HTTP is blocked in this environment and the bundled
 Muse Chromium refuses headless startup). 12 screenshots in `qa-screenshots/`:
@@ -111,7 +111,7 @@ are the planned shape (packages not on npm); licence wording on Pricing is
 Do not push this app over the live site until the Cloudflare build settings in step 3 are changed with it — source alone does not deploy, and a half-swap risks the live Coming Soon.
 
 
-## NFR (verified 2026-12-29, `npm run check` 44/44)
+## NFR (verified 2026-12-29, `npm run check` 62/62)
 
 - **Performance budget:** JS 83.2 kB gzip (budget ≤100), CSS 4.2 kB gzip
   (≤10), self-hosted IBM Plex woff2, no router/analytics dependencies.

@@ -224,7 +224,9 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
       <article>
         <p className="breadcrumb"><A to="/components" nav={nav}>Components</A> / {entry.category} / {entry.name}</p>
         <h1>{entry.name}</h1>
-        <p className="lede">{entry.description}</p>
+        <p className="lede">{rich
+          ? entry.description
+          : `${entry.category} component in the registry spec for ${entry.frameworks.join(', ')}. Its live example is not written yet.`}</p>
         <p className="small muted">
           Frameworks: {entry.frameworks.join(', ')}.
           {entry.variants.length > 0 && <> Variants: {entry.variants.join(', ')}.</>}
@@ -256,8 +258,10 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
         <h2 style={{ marginTop: 40 }}>Comfort behaviour</h2>
         <p>
           {entry.name} reads control height, padding, gap, font scale and motion duration from the comfort
-          tokens. That is the contract registry components are built to; the live examples above prove it
-          for Button, Input, Dialog and Tabs, and the comfort matrix check is a release gate for the rest.
+          tokens. That is the contract registry components are built to;{' '}
+          {rich
+            ? 'the live example above proves it for this component.'
+            : 'Button, Input, Dialog and Tabs prove it today, and the comfort matrix check is a release gate for the rest, including this one.'}
         </p>
 
         <h2 style={{ marginTop: 40 }}>Keyboard</h2>
@@ -280,6 +284,10 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
         </ul>
 
         <h2 style={{ marginTop: 40 }}>Props</h2>
+        {!PROPS[entry.slug] && (
+          <p className="muted">Planned API shape from the registry spec — variant, size and className only
+            until the live example page documents the full props.</p>
+        )}
         <div className="table-scroll">
           <table>
             <thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr></thead>
@@ -424,10 +432,10 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
   agents: {
     title: 'For AI coding agents',
     body: () => (<>
-      <p className="lede">Machine-readable docs for agents. <code>llms.txt</code> is live here; <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> at v0.1.0 (not published to npm yet).</p>
+      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> at v0.1.0 (not published to npm yet).</p>
       <ul className="plain">
         <li><code>registry/registry.json</code> in <code>Steadyblocks-ui</code> lists all 66 components, their framework implementations, and their per-component token CSS files.</li>
-        <li><code>llms.txt</code> on this site gives agents the planned install shape, token contract and comfort axes.</li>
+        <li><a href="/llms.txt">llms.txt</a> on this site gives agents the planned install shape, token contract and comfort axes.</li>
         <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
         <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>
       </ul>

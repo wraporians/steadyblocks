@@ -114,7 +114,9 @@ export default function App() {
             <button type="button" className="tool-btn" aria-expanded={comfortOpen} onClick={() => setComfortOpen((o) => !o)}>
               Comfort
             </button>
-            <button type="button" className="tool-btn" aria-pressed={comfort.mode === 'dark'}
+            {/* Action label, not a toggle state: no aria-pressed (it read "Light, pressed" in dark mode). */}
+            <button type="button" className="tool-btn"
+              aria-label={comfort.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={() => set({ mode: comfort.mode === 'dark' ? 'light' : 'dark' })}>
               {comfort.mode === 'dark' ? 'Light' : 'Dark'}
             </button>
@@ -165,7 +167,7 @@ export default function App() {
           ))}
           {results.length === 0 && <li style={{ padding: '10px 12px' }} className="muted">No matches for “{query}”.</li>}
         </ul>
-        <div style={{ padding: '0 16px 16px' }}>
+        <div style={{ padding: '12px 16px 16px', borderTop: '1px solid var(--border)' }}>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSearchOpen(false)}>Close (Esc)</button>
         </div>
       </dialog>
