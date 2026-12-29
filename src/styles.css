@@ -138,7 +138,8 @@ ul.plain{margin:0;padding-left:20px} ul.plain li{margin-bottom:8px}
 
 /* Docs layout */
 .docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:64px}
-.docs nav{position:sticky;top:84px;align-self:start}
+.docs nav{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:8px}
+.nav-cat{font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
 .docs nav h2{font-size:.9375rem;margin:20px 0 8px}
 .docs nav h2:first-child{margin-top:0}
 .docs nav ul{list-style:none;margin:0;padding:0}

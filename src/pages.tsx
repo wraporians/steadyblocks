@@ -79,7 +79,7 @@ export function Home({ nav }: { nav: Nav }) {
           and published below; keyboard behaviour is documented on the live-example pages.
         </p>
         <div className="hero-actions">
-          <A to="/components" nav={nav} className="btn btn-primary">Browse 66 components</A>
+          <A to="/components" nav={nav} className="btn btn-primary">Browse components</A>
           <A to="/docs/getting-started" nav={nav} className="btn btn-secondary">Getting started</A>
         </div>
         <Bench nav={nav} />
@@ -145,7 +145,7 @@ export function ComponentsIndex({ nav }: { nav: Nav }) {
   return (
     <section className="wrap" style={{ padding: '40px 20px 64px' }}>
       <h1>Components</h1>
-      <p className="lede">66 components in the registry spec for React, Vue and React Native. Button, Input, Dialog and Tabs
+      <p className="lede">Components in the registry spec for React, Vue and React Native. Button, Input, Dialog and Tabs
         have live examples today; the rest show their registry spec while examples are written.</p>
       <div className="catalogue-tools">
         <div className="field search" style={{ margin: 0 }}>
@@ -202,13 +202,17 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
     <div className="docs wrap">
       <nav aria-label="Components">
         <h2>Components</h2>
-        <ul>
-          {COMPONENTS.filter((c) => c.rich).map((c) => (
-            <li key={c.slug}><a href={`/components/${c.slug}`} aria-current={c.slug === entry.slug ? 'page' : undefined}
-              onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}</a></li>
-          ))}
-          <li><A to="/components" nav={nav}>All 66 components</A></li>
-        </ul>
+        {CATEGORIES.map((cat) => (
+          <div key={cat}>
+            <h3 className="nav-cat">{cat}</h3>
+            <ul>
+              {COMPONENTS.filter((c) => c.category === cat).map((c) => (
+                <li key={c.slug}><a href={`/components/${c.slug}`} aria-current={c.slug === entry.slug ? 'page' : undefined}
+                  onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}{c.rich ? ' · live' : ''}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <h2>Guides</h2>
         <ul>
           <li><A to="/docs/theming" nav={nav}>Theming</A></li>
@@ -250,7 +254,7 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
         <h2 style={{ marginTop: 40 }}>Comfort behaviour</h2>
         <p>
           {entry.name} reads control height, padding, gap, font scale and motion duration from the comfort
-          tokens. That is the contract the 66 registry components are built to; the live examples above prove it
+          tokens. That is the contract registry components are built to; the live examples above prove it
           for Button, Input, Dialog and Tabs, and the comfort matrix check is a release gate for the rest.
         </p>
 
@@ -420,7 +424,7 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
       <p className="lede">Machine-readable docs for agents. llms.txt is live today; the registry file and MCP
         config arrive with the first release.</p>
       <ul className="plain">
-        <li>A public <code>registry.json</code> listing all 66 components is planned with the first release.
+        <li>A public <code>registry.json</code> listing the components is planned with the first release.
           This site's catalogue is generated from the internal registry spec today.</li>
         <li><code>llms.txt</code> on this site gives agents the planned install shape, token contract and comfort axes.</li>
         <li>An MCP server config is planned with the first release, exposing component lookup and token values.</li>
@@ -465,7 +469,7 @@ function DocsNav({ nav, current }: { nav: Nav; current: string }) {
       </ul>
       <h2>Reference</h2>
       <ul>
-        <li><A to="/components" nav={nav}>Components (66)</A></li>
+        <li><A to="/components" nav={nav}>Components</A></li>
         <li><A to="/themes" nav={nav}>Themes</A></li>
         <li><A to="/playground" nav={nav}>Playground</A></li>
       </ul>
@@ -538,7 +542,7 @@ export function Blocks({ nav }: { nav: Nav }) {
         <thead><tr><th scope="col">Block</th><th scope="col">What it contains</th><th scope="col">Status</th></tr></thead>
         <tbody>{BLOCKS.map((b) => <tr key={b[0]}><th scope="row">{b[0]}</th><td>{b[1]}</td><td>{b[2]}</td></tr>)}</tbody>
       </table></div>
-      <p style={{ marginTop: 20 }}>The 66 core components stay free either way. See{' '}
+      <p style={{ marginTop: 20 }}>The core components stay free either way. See{' '}
         <A to="/pricing" nav={nav}>pricing</A> for the honest split.</p>
     </section>
   );
@@ -553,7 +557,7 @@ export function Pricing({ nav }: { nav: Nav }) {
         <thead><tr><th scope="col"></th><th scope="col">Core library</th><th scope="col">Blocks</th></tr></thead>
         <tbody>
           <tr><td>Price</td><td>Free</td><td>Planned, not set</td></tr>
-          <tr><td>Includes</td><td>66 registry components, 4 palettes, comfort axes, docs, llms.txt</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
+          <tr><td>Includes</td><td>Registry components, 4 palettes, comfort axes, docs, llms.txt</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
           <tr><td>Licence</td><td>MIT (repository licence)</td><td>Commercial licence, unit (per developer or per team) to be decided with first users</td></tr>
           <tr><td>Status</td><td>Pre-release, not on npm yet</td><td>Planned after core release</td></tr>
         </tbody></table></div>
