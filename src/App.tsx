@@ -22,10 +22,11 @@ export default function App() {
   const searchRef = useRef<HTMLDialogElement>(null);
   const { comfort, set } = useComfort();
 
-  const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); }, [navRoute]);
+  const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); setComfortOpen(false); }, [navRoute]);
 
 
   useEffect(() => {
+    setComfortOpen(false);
     const comp = path.match(/^\/components\/([a-z0-9-]+)$/);
     applyMeta(path, comp ? COMPONENTS.find((c) => c.slug === comp[1])?.name : undefined);
     const saved = sessionStorage.getItem(`sb-scroll:${path}`);
