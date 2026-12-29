@@ -1,0 +1,10 @@
+# Steadyblocks SPA on Cloudflare Workers static assets.
+# Build: npm run build   Output: dist
+name = "steadyblocks"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+# True SPA: unknown paths (every subroute deep link) serve index.html,
+# the client router renders the matching route.
+not_found_handling = "single-page-application"

@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "description": "Steadyblocks SPA site (subroutes, Cloudflare fallback; not deployed)",
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "name": "steadyblocks-site-app",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/generate-sitemap.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "0.0.0"
+}

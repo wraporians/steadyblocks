@@ -1,0 +1,75 @@
+// DOM/artifact checks. Verifies: SPA shell + fallback, sitemap, catalogue, comfort wiring
+// strings, anti-slop bans (gradient/glass/pill), honest pre-release copy.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname;
+const fail = [];
+const ok = (cond, msg) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${msg}`); if (!cond) fail.push(msg); };
+
+const data = readFileSync(join(root, 'src/data.ts'), 'utf8');
+const slugs = [...data.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
+ok(slugs.length === 66, `catalogue has 66 components (found ${slugs.length})`);
+for (const s of ['button', 'input', 'dialog', 'tabs']) ok(slugs.includes(s), `rich component present: ${s}`);
+
+const css = readFileSync(join(root, 'src/styles.css'), 'utf8');
+ok(!/linear-gradient|backdrop-filter/.test(css), 'no gradient/glass in CSS');
+ok(css.includes('--accent:#1668C4'), 'Level logo-blue accent token present');
+for (const p of ['level', 'harbour', 'graphite', 'kiln'])
+  ok(css.includes(`data-sb-palette="${p}"`), `palette wired: ${p}`);
+for (const axis of ['data-sb-density', 'data-sb-text-size', 'data-sb-motion', 'data-sb-mode'])
+  ok(css.includes(axis), `comfort axis wired in CSS: ${axis}`);
+ok(css.includes(':focus-visible'), 'focus-visible style present');
+ok(css.includes('prefers-reduced-motion'), 'reduced-motion fallback present');
+
+const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
+ok(pages.includes('not on npm yet'), 'honest pre-release copy present');
+ok(!/\$\d/.test(pages), 'no invented prices in pages');
+
+const dist = join(root, 'dist');
+ok(existsSync(join(dist, 'index.html')), 'dist/index.html exists (run npm run build first)');
+if (existsSync(dist)) {
+  // True SPA: one shell, no prerendered route folders, fallback config present.
+  ok(!existsSync(join(dist, 'components', 'index.html')), 'SPA: no prerendered route folders');
+  ok(readFileSync(join(dist, '_redirects'), 'utf8').includes('/* /index.html 200'), 'SPA fallback _redirects in dist');
+  ok(readFileSync(join(root, 'wrangler.toml'), 'utf8').includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
+  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  ok((sitemap.match(/<url>/g) || []).length === 77, 'sitemap lists 77 subroutes');
+  const assets = readdirSync(join(dist, 'assets'));
+  const js = assets.filter((a) => a.endsWith('.js'));
+  const bundle = js.map((a) => readFileSync(join(dist, 'assets', a), 'utf8')).join('');
+  for (const needle of ['stay comfortable', 'Live example pending', 'data-sb-density', 'Book a fitting'])
+    ok(bundle.includes(needle), `bundle contains: ${needle}`);
+  const fonts = assets.filter((a) => a.endsWith('.woff2'));
+  ok(fonts.length > 0, `IBM Plex woff2 bundled (${fonts.length} files)`);
+}
+
+// --- NFR pass ---
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+const headers = readFileSync(join(root, 'public/_headers'), 'utf8');
+for (const h of ['Content-Security-Policy', "frame-ancestors 'none'", 'X-Content-Type-Options: nosniff',
+  'Referrer-Policy', 'Permissions-Policy', 'immutable', 'no-cache'])
+  ok(headers.includes(h), `security/cache header: ${h}`);
+// CSP hash must match the inline comfort script or first paint breaks.
+const shell = readFileSync(join(root, 'index.html'), 'utf8');
+const inline = shell.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+const hash = createHash('sha256').update('\n' + inline).digest('base64');
+ok(headers.includes(`'sha256-${hash}'`), 'CSP hash matches inline script');
+// Performance budget (gzip): JS <= 100 kB, CSS <= 10 kB.
+if (existsSync(dist)) {
+  const assets2 = readdirSync(join(dist, 'assets'));
+  const gz = (ext) => assets2.filter((a) => a.endsWith(ext))
+    .reduce((n, a) => n + gzipSync(readFileSync(join(dist, 'assets', a))).length, 0);
+  ok(gz('.js') <= 100 * 1024, `JS gzip budget ${(gz('.js')/1024).toFixed(1)}kB <= 100kB`);
+  ok(gz('.css') <= 10 * 1024, `CSS gzip budget ${(gz('.css')/1024).toFixed(1)}kB <= 10kB`);
+}
+// A11y basics in shell + app.
+ok(shell.includes('lang="en"'), 'html lang set');
+const app = readFileSync(join(root, 'src/App.tsx'), 'utf8');
+ok(app.includes('Skip to content') && app.includes('aria-current'), 'skip link + aria-current nav');
+ok(!/google-analytics|gtag|plausible|posthog|mixpanel/i.test(app + shell), 'no analytics/trackers (privacy)');
+ok(existsSync(join(root, '.browserslistrc')), 'browser support declared (.browserslistrc)');
+
+console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
+process.exit(fail.length ? 1 : 0);

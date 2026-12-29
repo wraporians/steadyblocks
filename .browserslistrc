@@ -1,0 +1,7 @@
+# Evergreen browsers, last 2 versions; React 19 + native <dialog>,
+# :focus-visible, CSS custom properties. No IE / legacy Edge.
+last 2 Chrome versions
+last 2 Edge versions
+last 2 Firefox versions
+last 2 Safari versions
+not dead

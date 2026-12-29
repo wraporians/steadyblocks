@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-sb-palette="level" data-sb-mode="light" data-sb-density="comfortable" data-sb-text-size="standard" data-sb-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steadyblocks — UI components that stay comfortable to use</title>
+<meta name="description" content="Steadyblocks is a UI component library for React, Vue and React Native. Density, text size and motion are theme settings every component obeys, with contrast and keyboard receipts.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://steadyblocks.dev/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F7FC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steadyblocks">
+<meta property="og:title" content="Steadyblocks — UI components that stay comfortable to use">
+<meta property="og:description" content="Density, text size and motion are theme settings every component obeys, with contrast and keyboard receipts. Pre-release.">
+<meta property="og:url" content="https://steadyblocks.dev/">
+<meta property="og:image" content="https://steadyblocks.dev/logo.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Steadyblocks — UI components that stay comfortable to use">
+<meta name="twitter:description" content="Density, text size and motion are theme settings every component obeys.">
+<script>
+/* Apply saved comfort settings before first paint (no flash of wrong density/mode). */
+try {
+  var s = JSON.parse(localStorage.getItem('sb-comfort') || 'null');
+  var d = document.documentElement;
+  if (s) {
+    if (s.palette) d.dataset.sbPalette = s.palette;
+    if (s.mode) d.dataset.sbMode = s.mode;
+    if (s.density) d.dataset.sbDensity = s.density;
+    if (s.textSize) d.dataset.sbTextSize = s.textSize;
+    if (s.motion) d.dataset.sbMotion = s.motion;
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    d.dataset.sbMode = 'dark';
+  }
+} catch (e) { /* defaults stand */ }
+</script>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="font-family:sans-serif;padding:2rem">Steadyblocks site needs JavaScript for the live comfort bench. The library itself is pre-release; see github.com/wraporians/steadyblocks.</p></noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,33 +1,143 @@
-# steadyblocks
+# Steadyblocks site — SPA with subroutes
 
-Website for [steadyblocks.dev](https://steadyblocks.dev). Static, no build step: `public/` is served as-is.
+steadyblocks.dev: Vite + React + TypeScript SPA, SB monogram identity,
+logo-blue Level palette, IBM Plex Sans/Mono self-hosted via Fontsource.
 
-## Current page
+## Stack
 
-A Coming Soon page. It says what Steadyblocks is — UI components for React, Vue
-and React Native, comfort themes (density, text size, motion), accessibility,
-agent-ready docs — and what arrives with the first release: 66 components,
-themes, documentation and npm packages. The only call to action is the GitHub
-repository (watch/star for release notifications); there is no email capture.
+Vite + React + TypeScript, **true SPA** (Suraj's pick 2026-12-29): one
+`index.html` shell, client router in `src/router.tsx` (route table,
+`:slug` params, back/forward, modified-click new-tab, scroll restoration,
+per-route title/description/canonical/OG/Twitter meta). Subroutes are real
+paths — `/components/:slug`, `/docs/:slug`, `/themes`, `/playground`,
+`/blocks`, `/pricing`. Deep links work via Cloudflare SPA fallback:
+`wrangler.toml` `assets.not_found_handling = "single-page-application"`
+(Workers) and `public/_redirects` `/* /index.html 200` (Pages). No
+prerendered route folders. `npm run build` = `tsc` + `vite build` +
+sitemap generation (77 routes).
 
-Identity is the datum-course logo in `public/logo.svg` (ink `#14201A`, green
-accent `#0E6B4A`, paper `#F4F7F5`, with dark-mode variants). Favicons:
-`public/favicon.svg`, `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png`.
-Every colour and font comes from the tokens at the top of `public/index.html`.
-No gradients, glass, pills, eyebrows or card grids; focus-visible outlines,
-`prefers-reduced-motion` and `prefers-color-scheme` are honoured.
+```bash
+npm install
+npm run dev      # local dev
+npm run build    # tsc + vite build + dist/sitemap.xml (77 subroutes)
+npm run preview  # serve dist/
+npm run check    # 44 checks: catalogue, axes, SPA fallback, NFR budgets/headers
+```
 
-The earlier playground rebuild is preserved outside `public/` (not served,
-not in this repository) and returns when the library is ready to show working
-components.
+## Routes
 
-## Deploy (Cloudflare)
+| Route | What |
+|---|---|
+| `/` | Claim, live comfort bench (real form + settings + code), contrast receipts, spec table |
+| `/components` | Searchable catalogue, all 66, category filter, live count |
+| `/components/:slug` | All 66. Rich live examples: Button, Input, Dialog, Tabs. Others: registry spec + honest "live example pending" slot, no fake demos |
+| `/themes` | 4 palettes (Level/Harbour/Graphite/Kiln) light+dark, swatches, receipts, live switch |
+| `/docs`, `/docs/getting-started`, `/docs/theming`, `/docs/accessibility`, `/docs/agents` | Guides; install marked planned/pre-release |
+| `/playground` | Button/Input/Dialog/Tabs together under comfort controls |
+| `/blocks`, `/pricing` | Honest split: core free, paid blocks planned, no invented prices |
 
-Cloudflare Worker serves `public/` from `wraporians/steadyblocks` main.
-Push to main and verify https://steadyblocks.dev loads the Coming Soon page
-and the GitHub links resolve.
+Component page anatomy (from the IA study): title, one-line job, Preview/Code
+tabs, installation, usage, comfort behaviour, keyboard table, accessibility,
+props table.
 
-## Copy rule
+## Comfort system
 
-Visitor-facing copy only: no roadmap, release-process or internal status
-language on the page beyond an honest "coming soon".
+Global state in `src/comfort.tsx`, persisted to `localStorage`, applied before
+first paint by the inline script in `index.html`. Axes set `data-sb-palette`,
+`data-sb-mode`, `data-sb-density`, `data-sb-text-size`, `data-sb-motion` on
+`<html>`; `src/styles.css` maps them to tokens (control height 36/44/52px,
+font scale 1/1.125/1.25, motion durations, palette colours). Controls live in
+the header (Comfort panel), the homepage bench, Themes and Playground. Search
+is Ctrl/Cmd-K. Dialog uses the native element (focus trap, Esc, focus return);
+Tabs implement roving tabindex with arrow/Home/End keys.
+
+Catalogue data (`src/data.ts`) is generated from the library registry
+(the library registry) — regenerate, don't hand-edit
+counts.
+
+## QA status — read this
+
+Build passes (`tsc` clean), `npm run check` passes 44/44. Screenshot QA done
+2026-12-27 with Chrome Headless Shell 149 (Playwright route interception
+serving `dist/`; loopback HTTP is blocked in this environment and the bundled
+Muse Chromium refuses headless startup). 12 screenshots in `qa-screenshots/`:
+home desktop/mobile/320px, components, button desktop/mobile, themes
+desktop/mobile, docs mobile, home dark, home Kiln+spacious+larger mobile,
+playground. No horizontal overflow at any width (scrollWidth == innerWidth),
+no console/page errors. Keyboard walk passed: dialog Esc + focus return, tabs
+arrow keys, Ctrl-K search, palette switch (Harbour accent `#0B5E7E` applied),
+bench booking. Contrast recomputed from `src/styles.css` matches the audit §6
+receipts exactly for all 8 palette/mode combinations.
+
+Screenshot QA found and fixed: `.hero`/`.docs`/`section.block` padding
+shorthands overrode `.wrap` horizontal padding (mobile text flush to the
+edge), datum rule wider than content, oversized mobile header (now one tools
+row, Ctrl-K hint hidden), and forced-colors copy with no CSS behind it (now
+implemented). Also completed: status `on-*` tokens, og/theme-color/canonical
+meta using the SB monogram.
+
+Known limits: non-rich component pages have no live demo yet; install commands
+are the planned shape (packages not on npm); licence wording on Pricing is
+"to be confirmed at publish" on purpose.
+
+## Deploy / swap plan (when Suraj approves)
+
+1. ~~Screenshot + keyboard QA~~ Done 2026-12-27 (see above).
+2. Repo check done 2026-12-27: `wraporians/steadyblocks` main contains only
+   `README.md` + `public/` (Coming Soon, head `bd5e047`). No `wrangler.toml`,
+   no build config in repo — the Cloudflare Worker serves `public/` as-is, so
+   its settings live in the Cloudflare dashboard. Pushing this app's source
+   alone changes nothing live; pushing built `dist/` into `public/` cannot be
+   done through the GitHub connector (text-only push, binary woff2 fonts
+   rejected) and committing build output is the wrong shape anyway.
+3. Swap (needs Cloudflare dashboard access, ~5 minutes): push this app's
+   source to `wraporians/steadyblocks` main (Coming Soon stays recoverable in
+   git history at `bd5e047` and earlier), then in the Worker's build settings
+   set build command `npm run build`, deploy/output directory `dist`,
+   root directory `/`, and SPA fallback ON (Workers: `wrangler.toml`
+   in repo already sets `not_found_handling`; Pages: `_redirects`
+   ships in dist). Verify a deep link refresh, not just `/`. Redeploy and verify below.
+   Rollback: revert the build settings to serve `public/`, or revert the
+   commit — either restores Coming Soon.
+4. Optional first: preview deployment / `preview.steadyblocks.dev` route and
+   Suraj review; palette names Level/Harbour/Graphite/Kiln are already the
+   public copy in this app.
+5. Verify apex deep links (`/components/button`, `/themes`), favicon/SB monogram,
+   dark mode, and that no pre-release copy claims npm availability.
+6. Only then announce. npm publish is a separate gate; site copy already says
+   "not on npm yet" everywhere it matters.
+
+Do not push this app over the live site until the Cloudflare build settings in step 3 are changed with it — source alone does not deploy, and a half-swap risks the live Coming Soon.
+
+
+## NFR (verified 2026-12-29, `npm run check` 44/44)
+
+- **Performance budget:** JS 83.2 kB gzip (budget ≤100), CSS 4.2 kB gzip
+  (≤10), self-hosted IBM Plex woff2, no router/analytics dependencies.
+  Budget enforced in `scripts/check.mjs`.
+- **Accessibility (WCAG AA target):** skip link, `aria-current` nav,
+  focus-visible, reduced-motion + forced-colors CSS, native dialog
+  (Esc/focus return), roving-tabindex tabs, contrast receipts on
+  /themes (text ≥14.5:1, accent ≥5.1:1 light). Full axe audit still
+  pending a real browser run — see gaps.
+- **SEO/social:** per-route title/description/canonical/OG/Twitter via
+  `applyMeta`, static home defaults in `index.html`, `sitemap.xml`
+  (77 subroutes) + robots.txt. SPA caveat: non-JS crawlers see home
+  meta on every subroute; og:image is SVG (some scrapers ignore it —
+  ship a 1200×630 PNG before announcing).
+- **Security headers** (`public/_headers`): CSP `default-src 'self'`
+  with sha256 hash for the inline comfort script (check recomputes it;
+  update header if that script changes), `frame-ancestors 'none'`,
+  nosniff, Referrer-Policy, Permissions-Policy, COOP. HSTS is set at
+  Cloudflare zone level, not here. `style-src 'unsafe-inline'` remains
+  because components use React inline styles.
+- **Caching:** hashed `/assets/*` immutable 1y; HTML shell `no-cache`
+  (deploys land immediately); sitemap/llms.txt 1h.
+- **Deep links / 404:** fallback serves shell for every subroute
+  (verified 200 for /, /components/button, /docs/agents locally);
+  unknown paths render the NotFound page — soft-404 (HTTP 200),
+  inherent to SPA fallback.
+- **Analytics/privacy:** none. No cookies, no trackers; only
+  `localStorage` comfort prefs + scroll positions, never sent anywhere.
+- **Browser support:** `.browserslistrc` — last 2 evergreen
+  Chrome/Edge/Firefox/Safari (React 19, native `<dialog>`).

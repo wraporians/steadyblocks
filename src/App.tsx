@@ -1,0 +1,157 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { COMPONENTS } from './data';
+import { ComfortControls, useComfort } from './comfort';
+import { Logo } from './ui';
+import { applyMeta, matchRoute, spaClick, useRoute } from './router';
+import { A, Blocks, ComponentDetail, ComponentsIndex, DocsIndex, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
+
+const NAV: [string, string][] = [
+  ['/components', 'Components'],
+  ['/themes', 'Themes'],
+  ['/docs', 'Docs'],
+  ['/playground', 'Playground'],
+  ['/blocks', 'Blocks'],
+  ['/pricing', 'Pricing'],
+];
+
+export default function App() {
+  const [path, navRoute] = useRoute();
+  const [comfortOpen, setComfortOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLDialogElement>(null);
+  const { comfort, set } = useComfort();
+
+  const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); }, [navRoute]);
+
+
+  useEffect(() => {
+    const comp = path.match(/^\/components\/([a-z0-9-]+)$/);
+    applyMeta(path, comp ? COMPONENTS.find((c) => c.slug === comp[1])?.name : undefined);
+    const saved = sessionStorage.getItem(`sb-scroll:${path}`);
+    window.scrollTo(0, saved ? Number(saved) : 0);
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [path]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    const dlg = searchRef.current;
+    if (!dlg) return;
+    if (searchOpen && !dlg.open) dlg.showModal();
+    if (!searchOpen && dlg.open) dlg.close();
+  }, [searchOpen]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const pages = NAV.map(([to, label]) => ({ to, label }));
+    const comps = COMPONENTS.map((c) => ({ to: `/components/${c.slug}`, label: `${c.name} component` }));
+    return [...pages, ...comps].filter((r) => !q || r.label.toLowerCase().includes(q)).slice(0, 12);
+  }, [query]);
+
+  let page: React.ReactNode;
+  const route = matchRoute(path);
+  const compMatch = route?.pattern === '/components/:slug' ? [path, route.params.slug] : null;
+  const docMatch = route?.pattern === '/docs/:slug' ? [path, route.params.slug] : null;
+  if (path === '/') page = <Home nav={nav} />;
+  else if (path === '/components') page = <ComponentsIndex nav={nav} />;
+  else if (compMatch) {
+    const entry = COMPONENTS.find((c) => c.slug === compMatch[1]);
+    page = entry ? <ComponentDetail entry={entry} nav={nav} /> : <NotFound nav={nav} />;
+  } else if (path === '/themes') page = <Themes nav={nav} />;
+  else if (path === '/docs') page = <DocsIndex nav={nav} />;
+  else if (docMatch) page = <DocsPage slug={docMatch[1]} nav={nav} />;
+  else if (path === '/playground') page = <Playground nav={nav} />;
+  else if (path === '/blocks') page = <Blocks nav={nav} />;
+  else if (path === '/pricing') page = <Pricing nav={nav} />;
+  else page = <NotFound nav={nav} />;
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site">
+        <div className="wrap header-row">
+          <a className="brand" href="/" onClick={spaClick(nav, '/')} aria-label="Steadyblocks home">
+            <Logo /><span><b>steady</b>blocks</span>
+          </a>
+          <nav className="main" aria-label="Main">
+            {NAV.map(([to, label]) => (
+              <a key={to} href={to} aria-current={path === to || path.startsWith(to + '/') ? 'page' : undefined}
+                onClick={spaClick(nav, to)}>{label}</a>
+            ))}
+          </nav>
+          <div className="header-tools">
+            <button type="button" className="tool-btn" onClick={() => setSearchOpen(true)}>
+              Search <kbd>Ctrl K</kbd>
+            </button>
+            <button type="button" className="tool-btn" aria-expanded={comfortOpen} onClick={() => setComfortOpen((o) => !o)}>
+              Comfort
+            </button>
+            <button type="button" className="tool-btn" aria-pressed={comfort.mode === 'dark'}
+              onClick={() => set({ mode: comfort.mode === 'dark' ? 'light' : 'dark' })}>
+              {comfort.mode === 'dark' ? 'Light' : 'Dark'}
+            </button>
+            <a className="tool-btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+              href="https://github.com/wraporians/steadyblocks" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+        {comfortOpen && (
+          <div className="comfort-panel">
+            <div className="wrap"><ComfortControls /></div>
+          </div>
+        )}
+      </header>
+
+      <main id="main" tabIndex={-1}>{page}</main>
+
+      <footer className="site">
+        <div className="wrap cols">
+          <div style={{ maxWidth: 320 }}>
+            <div className="brand" style={{ marginBottom: 8 }}><Logo size={28} /><span><b>steady</b>blocks</span></div>
+            <p style={{ margin: 0 }}>Components that stay comfortable to use. Pre-release; not on npm yet.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              {NAV.map(([to, label]) => <li key={to}><A to={to} nav={nav}>{label}</A></li>)}
+            </ul>
+          </nav>
+          <nav aria-label="Guides">
+            <ul>
+              <li><A to="/docs/getting-started" nav={nav}>Getting started</A></li>
+              <li><A to="/docs/theming" nav={nav}>Theming</A></li>
+              <li><A to="/docs/accessibility" nav={nav}>Accessibility</A></li>
+              <li><A to="/docs/agents" nav={nav}>For AI agents</A></li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
+
+      <dialog ref={searchRef} className="search-dialog" aria-label="Search Steadyblocks"
+        onClose={() => setSearchOpen(false)}>
+        <div style={{ padding: 16, borderBottom: '1px solid var(--border)' }}>
+          <label htmlFor="site-search" style={{ fontWeight: 600, display: 'block', marginBottom: 8 }}>Search pages and components</label>
+          <input id="site-search" className="input" type="search" value={query} autoFocus
+            placeholder="button, themes, pricing…" onChange={(e) => setQuery(e.target.value)} />
+        </div>
+        <ul className="search-results">
+          {results.map((r) => (
+            <li key={r.to}><a href={r.to} onClick={spaClick(nav, r.to)}>{r.label}</a></li>
+          ))}
+          {results.length === 0 && <li style={{ padding: '10px 12px' }} className="muted">No matches for “{query}”.</li>}
+        </ul>
+        <div style={{ padding: '0 16px 16px' }}>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSearchOpen(false)}>Close (Esc)</button>
+        </div>
+      </dialog>
+    </>
+  );
+}
