@@ -1,7 +1,8 @@
 // SPA SEO basics: static sitemap listing every subroute.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-const root = new URL('..', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('..', import.meta.url));
 const data = readFileSync(join(root, 'src/data.ts'), 'utf8');
 const slugs = [...data.matchAll(/slug: "([a-z0-9-]+)"/g)].map((m) => m[1]);
 const routes = ['/', '/components', '/themes', '/docs', '/playground', '/blocks', '/pricing',

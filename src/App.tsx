@@ -3,7 +3,7 @@ import { COMPONENTS } from './data';
 import { ComfortControls, useComfort } from './comfort';
 import { Logo } from './ui';
 import { applyMeta, matchRoute, spaClick, useRoute } from './router';
-import { A, Blocks, ComponentDetail, ComponentsIndex, DocsIndex, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
+import { A, Blocks, ComponentDetail, ComponentsIndex, DOC_TITLES, DocsIndex, DocsPage, Home, NotFound, Playground, Pricing, Themes } from './pages';
 
 const NAV: [string, string][] = [
   ['/components', 'Components'],
@@ -15,24 +15,34 @@ const NAV: [string, string][] = [
 ];
 
 export default function App() {
-  const [path, navRoute] = useRoute();
+  const [path, navRoute, isPop] = useRoute();
   const [comfortOpen, setComfortOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLDialogElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const didMountRef = useRef(false);
   const { comfort, set } = useComfort();
 
   const nav = useCallback((to: string) => { navRoute(to); setSearchOpen(false); setComfortOpen(false); }, [navRoute]);
 
+  const route = matchRoute(path);
+  const compMatch = route?.pattern === '/components/:slug' ? [path, route.params.slug] : null;
+  const docMatch = route?.pattern === '/docs/:slug' ? [path, route.params.slug] : null;
 
   useEffect(() => {
     setComfortOpen(false);
-    const comp = path.match(/^\/components\/([a-z0-9-]+)$/);
-    applyMeta(path, comp ? COMPONENTS.find((c) => c.slug === comp[1])?.name : undefined);
-    const saved = sessionStorage.getItem(`sb-scroll:${path}`);
+    const componentName = compMatch ? COMPONENTS.find((c) => c.slug === compMatch[1])?.name : undefined;
+    const docTitle = docMatch ? DOC_TITLES[docMatch[1]] : undefined;
+    applyMeta(path, { componentName, docTitle });
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    const saved = isPop ? sessionStorage.getItem(`sb-scroll:${path}`) : null;
     window.scrollTo(0, saved ? Number(saved) : 0);
     document.getElementById('main')?.focus({ preventScroll: true });
-  }, [path]);
+  }, [path, isPop]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -48,7 +58,11 @@ export default function App() {
   useEffect(() => {
     const dlg = searchRef.current;
     if (!dlg) return;
-    if (searchOpen && !dlg.open) dlg.showModal();
+    if (searchOpen && !dlg.open) {
+      setQuery('');
+      dlg.showModal();
+      searchInputRef.current?.focus();
+    }
     if (!searchOpen && dlg.open) dlg.close();
   }, [searchOpen]);
 
@@ -60,9 +74,6 @@ export default function App() {
   }, [query]);
 
   let page: React.ReactNode;
-  const route = matchRoute(path);
-  const compMatch = route?.pattern === '/components/:slug' ? [path, route.params.slug] : null;
-  const docMatch = route?.pattern === '/docs/:slug' ? [path, route.params.slug] : null;
   if (path === '/') page = <Home nav={nav} />;
   else if (path === '/components') page = <ComponentsIndex nav={nav} />;
   else if (compMatch) {
@@ -101,8 +112,7 @@ export default function App() {
               onClick={() => set({ mode: comfort.mode === 'dark' ? 'light' : 'dark' })}>
               {comfort.mode === 'dark' ? 'Light' : 'Dark'}
             </button>
-            <a className="tool-btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-              href="https://github.com/wraporians/steadyblocks" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="tool-btn" href="https://github.com/wraporians/Steadyblocks-ui" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>
         {comfortOpen && (
@@ -140,7 +150,7 @@ export default function App() {
         onClose={() => setSearchOpen(false)}>
         <div style={{ padding: 16, borderBottom: '1px solid var(--border)' }}>
           <label htmlFor="site-search" style={{ fontWeight: 600, display: 'block', marginBottom: 8 }}>Search pages and components</label>
-          <input id="site-search" className="input" type="search" value={query} autoFocus
+          <input ref={searchInputRef} id="site-search" className="input" type="search" value={query}
             placeholder="button, themes, pricing…" onChange={(e) => setQuery(e.target.value)} />
         </div>
         <ul className="search-results">
