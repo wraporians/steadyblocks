@@ -21,7 +21,7 @@ function Bench({ nav }: { nav: Nav }) {
     <div className="bench">
       <div className="bench-scene">
         <h2 className="bench-title">Book a fitting</h2>
-        <p className="muted small">A working form using the site's token-driven CSS classes (the library packages are pre-release). Change density, text size or motion and watch it settle.</p>
+        <p className="muted small">A working form using the site's token-driven CSS classes (the library packages are on npm as 0.1.0). Change density, text size or motion and watch it settle.</p>
         <form onSubmit={(e) => { e.preventDefault(); setDone(name ? `Booked ${slot} for ${name} (demo).` : `Booked ${slot} (demo).`); }}>
           <div className="field">
             <label htmlFor="bench-name">Name</label>
@@ -97,8 +97,8 @@ export function Home({ nav }: { nav: Nav }) {
               throughout, AAA for body text. The table is the full set.
             </p>
             <p className="muted">
-              Steadyblocks is not on npm yet. The catalogue, themes and docs here are the
-              shape of the first release; watch the GitHub repository for the publish notice.
+              Steadyblocks 0.1.0 is published on npm. Install it with
+              <code> npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0</code>.
             </p>
           </div>
           <div className="table-scroll">
@@ -123,9 +123,9 @@ export function Home({ nav }: { nav: Nav }) {
               <tr><th scope="row">Catalogue</th><td>66 components in the registry spec for React, Vue and React Native; 4 have live examples on this site so far. <A to="/components" nav={nav}>Search the catalogue</A>.</td></tr>
               <tr><th scope="row">Comfort axes</th><td>Density (36 / 44 / 52px controls), text size (100 / 112.5 / 125%), motion (full / reduced / none), four palettes, light and dark.</td></tr>
               <tr><th scope="row">Accessibility</th><td>Keyboard maps documented for the live-example components (Button, Input, Dialog, Tabs); the rest are release-gate work. Focus ring has its own token; forced-colors support in the token CSS.</td></tr>
-              <tr><th scope="row">Agents</th><td>llms.txt is live on this site. <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> (v0.1.0, not on npm yet). <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
+              <tr><th scope="row">Agents</th><td>llms.txt is live on this site. <code>@steadyblocks/cli@0.1.0</code> and <code>@steadyblocks/mcp@0.1.0</code> are published on npm; <code>registry.json</code> lives in <code>Steadyblocks-ui</code>. <A to="/docs/agents" nav={nav}>Agent docs</A>.</td></tr>
               <tr><th scope="row">Blocks</th><td>Composed sections are planned as a paid layer. The core catalogue stays free. <A to="/blocks" nav={nav}>Blocks</A> and <A to="/pricing" nav={nav}>pricing</A>.</td></tr>
-              <tr><th scope="row">Install (planned)</th><td><code>npm install @steadyblocks/react @steadyblocks/tokens</code> — planned package names, not published yet.</td></tr>
+              <tr><th scope="row">Install</th><td><code>npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -220,15 +220,15 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
               <h2 className="pending-title">Live example pending</h2>
               <p style={{ margin: 0 }}>
                 {entry.name} is listed in the registry spec ({entry.frameworks.join(', ')}), but its interactive
-                example page is not written yet, and no demo is faked. Install and usage below show the planned shape.
+                example page is not written yet, and no demo is faked. Install and usage below are the real 0.1.0 commands.
                 Button, Input, Dialog and Tabs show the finished page shape.
               </p>
             </div>
           )}
 
         <h2 style={{ marginTop: 40 }}>Installation</h2>
-        <p className="muted">Pre-release: packages are not on npm yet. This is the planned install shape.</p>
-        <CodePanel title="Terminal (planned)" code={`npm install @steadyblocks/react @steadyblocks/tokens`} />
+        <p className="muted">Published on npm as 0.1.0, with provenance attestations.</p>
+        <CodePanel title="Terminal" code={`npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0`} />
         <div style={{ height: 12 }} />
         <CodePanel title="Import" code={`import { ${importName} } from "@steadyblocks/react";\nimport "@steadyblocks/tokens/tokens.css";${entry.css ? `\nimport "@steadyblocks/tokens/${entry.css}";` : ''}`} />
 
@@ -372,11 +372,10 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
     title: 'Getting started',
     body: (nav) => (<>
       <p className="lede">Install, import one component, set comfort once. That is the whole first screen.</p>
-      <div className="notice"><strong>Pre-release:</strong> Steadyblocks is not on npm yet. Package names and
-        commands below are the planned shape from the registry, shown so the docs can be judged before publish.
-        Nothing here will install today.</div>
-      <h2>1. Install (planned)</h2>
-      <CodePanel title="Terminal" code={'npm install @steadyblocks/react @steadyblocks/tokens\n# Vue:          @steadyblocks/vue\n# React Native: @steadyblocks/react-native\n# CLI:          npx @steadyblocks/cli init'} />
+      <div className="notice"><strong>0.1.0 is published on npm</strong> with provenance attestations.
+        APIs can still change before 1.0.0.</div>
+      <h2>1. Install</h2>
+      <CodePanel title="Terminal" code={'npm install @steadyblocks/react@0.1.0 @steadyblocks/tokens@0.1.0\n# Vue:          npm install @steadyblocks/vue@0.1.0 @steadyblocks/tokens@0.1.0\n# React Native: npm install @steadyblocks/react-native@0.1.0\n# CLI:          npx @steadyblocks/cli@0.1.0 init'} />
       <h2 style={{ marginTop: 32 }}>2. Import tokens and a component</h2>
       <CodePanel title="app.tsx" code={'import "@steadyblocks/tokens/tokens.css";\nimport "@steadyblocks/tokens/button.css";\nimport { Button } from "@steadyblocks/react";\n\nexport function Save() {\n  return <Button variant="primary">Save changes</Button>;\n}'} />
       <h2 style={{ marginTop: 32 }}>3. Set comfort on the root</h2>
@@ -432,11 +431,11 @@ const DOC_PAGES: Record<string, { title: string; body: (nav: Nav) => ReactNode }
   agents: {
     title: 'For AI coding agents',
     body: () => (<>
-      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>registry.json</code>, <code>@steadyblocks/cli</code> and <code>@steadyblocks/mcp</code> exist in <code>Steadyblocks-ui</code> at v0.1.0 (not published to npm yet).</p>
+      <p className="lede">Machine-readable docs for agents. <a href="/llms.txt">llms.txt</a> is live here; <code>@steadyblocks/cli@0.1.0</code> and <code>@steadyblocks/mcp@0.1.0</code> are published on npm, and <code>registry.json</code> lives in <code>Steadyblocks-ui</code>.</p>
       <ul className="plain">
         <li><code>registry/registry.json</code> in <code>Steadyblocks-ui</code> lists all 66 components, their framework implementations, and their per-component token CSS files.</li>
-        <li><a href="/llms.txt">llms.txt</a> on this site gives agents the planned install shape, token contract and comfort axes.</li>
-        <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
+        <li><a href="/llms.txt">llms.txt</a> on this site gives agents the install commands, token contract and comfort axes.</li>
+        <li><code>@steadyblocks/cli</code> provides <code>npx @steadyblocks/cli@0.1.0 init|add|list</code> and <code>@steadyblocks/mcp</code> exposes component lookup, tokens and accessibility checks over stdio JSON-RPC.</li>
         <li>Agent rule: set comfort attributes on the root, import token CSS once, and use tokens for heights, radii and durations.</li>
       </ul>
       <CodePanel title="Agent instruction (excerpt)" code={'Use @steadyblocks/react components.\nImport "@steadyblocks/tokens/tokens.css" once plus each component CSS file.\nSet data-sb-palette/density/text-size/motion on <html>.\nDo not hard-code control heights or motion durations.'} />
@@ -563,14 +562,14 @@ export function Pricing({ nav }: { nav: Nav }) {
   return (
     <section className="wrap page">
       <h1>Pricing</h1>
-      <p className="lede">Free core. Paid blocks planned. No prices invented before the first release exists.</p>
+      <p className="lede">Free core, published on npm as 0.1.0. Paid blocks planned; no prices invented before they exist.</p>
       <div className="table-scroll"><table className="plan-table">
         <thead><tr><th scope="col"></th><th scope="col">Core library</th><th scope="col">Blocks</th></tr></thead>
         <tbody>
           <tr><td>Price</td><td>Free</td><td>Planned, not set</td></tr>
           <tr><td>Includes</td><td>Registry components, 4 palettes, comfort axes, docs, llms.txt</td><td>Composed sections (booking, settings, dashboard, agent chat)</td></tr>
           <tr><td>Licence</td><td>MIT (repository licence)</td><td>Commercial licence, unit (per developer or per team) to be decided with first users</td></tr>
-          <tr><td>Status</td><td>Pre-release, not on npm yet</td><td>Planned after core release</td></tr>
+          <tr><td>Status</td><td>0.1.0 published on npm</td><td>Planned</td></tr>
         </tbody></table></div>
       <div className="notice">
         <p style={{ margin: 0 }}>Why this shape: the core catalogue, comfort axes and accessibility receipts stay free under MIT.

@@ -79,7 +79,7 @@ export function matchRoute(path: string): { pattern: string; params: Record<stri
 }
 
 const META: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a pre-release UI component library for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
+  '/': { title: 'Steadyblocks — UI components that stay comfortable to use', description: 'Steadyblocks is a UI component library for React, Vue and React Native, built around density, text-size and motion settings with computed contrast receipts.' },
   '/components': { title: 'Components — Steadyblocks', description: '66 Steadyblocks registry components for React, Vue and React Native; 4 live examples so far.' },
   '/themes': { title: 'Themes — Steadyblocks', description: 'Four palettes, light and dark, with computed contrast receipts and live comfort axes: density, text size, motion.' },
   '/docs': { title: 'Docs — Steadyblocks', description: 'Getting started, theming, accessibility and agent docs for Steadyblocks.' },
@@ -96,7 +96,7 @@ export function applyMeta(path: string, opts?: { componentName?: string; docTitl
   let meta = META[path];
   if (!meta) {
     if (matched?.pattern === '/components/:slug' && opts?.componentName) {
-      meta = { title: `${opts.componentName} — Steadyblocks component`, description: `${opts.componentName} component: registry spec, planned install shape and comfort contract.` };
+      meta = { title: `${opts.componentName} — Steadyblocks component`, description: `${opts.componentName} component: registry spec, install command and comfort contract.` };
     } else if (matched?.pattern === '/docs/:slug' && opts?.docTitle) {
       meta = { title: `${opts.docTitle} — Steadyblocks docs`, description: `Steadyblocks documentation: ${opts.docTitle}.` };
     } else {

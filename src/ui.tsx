@@ -73,7 +73,7 @@ export function PreviewCode({ preview, code, codeTitle }: { preview: ReactNode; 
   );
 }
 
-/* ---- Token/CSS demos of Button/Input/Dialog/Tabs (library packages pre-release; not imports) ---- */
+/* ---- Token/CSS demos of Button/Input/Dialog/Tabs (site demos, not package imports) ---- */
 
 export function ButtonExamples() {
   const [loading, setLoading] = useState(false);

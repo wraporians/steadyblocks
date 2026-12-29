@@ -22,7 +22,7 @@ npm install
 npm run dev      # local dev
 npm run build    # tsc + vite build + dist/sitemap.xml (77 subroutes)
 npm run preview  # serve dist/
-npm run check    # 73 checks: catalogue, axes, SPA fallback, NFR budgets/headers
+npm run check    # 74 checks: catalogue, axes, SPA fallback, NFR budgets/headers
 ```
 
 ## Routes
@@ -33,7 +33,7 @@ npm run check    # 73 checks: catalogue, axes, SPA fallback, NFR budgets/headers
 | `/components` | Searchable catalogue, all 66, category filter, live count |
 | `/components/:slug` | All 66. Rich live examples: Button, Input, Dialog, Tabs. Others: registry spec + honest "live example pending" slot, no fake demos |
 | `/themes` | 4 palettes (Level/Harbour/Graphite/Kiln) light+dark, swatches, receipts, live switch |
-| `/docs`, `/docs/getting-started`, `/docs/theming`, `/docs/accessibility`, `/docs/agents` | Guides; install marked planned/pre-release |
+| `/docs`, `/docs/getting-started`, `/docs/theming`, `/docs/accessibility`, `/docs/agents` | Guides; real 0.1.0 install commands |
 | `/playground` | Button/Input/Dialog/Tabs together under comfort controls |
 | `/blocks`, `/pricing` | Honest split: core free, paid blocks planned, no invented prices |
 
@@ -59,7 +59,7 @@ counts.
 
 ## QA status — read this
 
-Build passes (`tsc` clean), `npm run check` passes 73/73 (2026-12-29: live-review fixes plus search arrow/Enter/backdrop, Comfort aria-controls/Esc, copy live region/error, 44px docs nav, heading/DOM order, reduced-motion specificity + smooth-scroll guard, motion-token transitions, MIT LICENSE). Screenshot QA done
+Build passes (`tsc` clean), `npm run check` passes 74/74 (2026-12-29: live-review fixes plus search arrow/Enter/backdrop, Comfort aria-controls/Esc, copy live region/error, 44px docs nav, heading/DOM order, reduced-motion specificity + smooth-scroll guard, motion-token transitions, MIT LICENSE). Screenshot QA done
 2026-12-27 with Chrome Headless Shell 149 (Playwright route interception
 serving `dist/`; loopback HTTP is blocked in this environment and the bundled
 Muse Chromium refuses headless startup). 12 screenshots in `qa-screenshots/`:
@@ -79,7 +79,7 @@ implemented). Also completed: status `on-*` tokens, og/theme-color/canonical
 meta using the SB monogram.
 
 Known limits: non-rich component pages have no live demo yet; install commands
-are the planned shape (packages not on npm). Licence: MIT, see `LICENSE`
+install the published 0.1.0 packages from npm. Licence: MIT, see `LICENSE`
 (matches the Pricing page and the library repository).
 
 ## Deploy / swap plan (when Suraj approves)
@@ -105,14 +105,14 @@ are the planned shape (packages not on npm). Licence: MIT, see `LICENSE`
    Suraj review; palette names Level/Harbour/Graphite/Kiln are already the
    public copy in this app.
 5. Verify apex deep links (`/components/button`, `/themes`), favicon/SB monogram,
-   dark mode, and that no pre-release copy claims npm availability.
-6. Only then announce. npm publish is a separate gate; site copy already says
-   "not on npm yet" everywhere it matters.
+   dark mode, and that install copy matches the published 0.1.0 packages.
+6. Done 2026-12-29: site live, npm 0.1.0 published with provenance; copy
+   updated to real install commands the same day.
 
 Do not push this app over the live site until the Cloudflare build settings in step 3 are changed with it — source alone does not deploy, and a half-swap risks the live Coming Soon.
 
 
-## NFR (verified 2026-12-29, `npm run check` 73/73)
+## NFR (verified 2026-12-29, `npm run check` 74/74)
 
 - **Performance budget:** JS 83.2 kB gzip (budget ≤100), CSS 4.2 kB gzip
   (≤10), self-hosted IBM Plex woff2, no router/analytics dependencies.

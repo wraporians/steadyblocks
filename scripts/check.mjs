@@ -1,5 +1,5 @@
 // DOM/artifact checks. Verifies: SPA shell + fallback, sitemap, catalogue, comfort wiring
-// strings, anti-slop bans (gradient/glass/pill), honest pre-release copy.
+// strings, anti-slop bans (gradient/glass/pill), honest release copy.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +25,8 @@ ok(css.includes(':focus-visible'), 'focus-visible style present');
 ok(css.includes('prefers-reduced-motion'), 'reduced-motion fallback present');
 
 const pages = readFileSync(join(root, 'src/pages.tsx'), 'utf8');
-ok(pages.includes('not on npm yet'), 'honest pre-release copy present');
+ok(pages.includes('@steadyblocks/react@0.1.0'), 'real 0.1.0 install command present');
+ok(!/pre-release|not on npm yet|planned install/i.test(pages), 'no stale pre-release copy in pages');
 ok(!/\$\d/.test(pages), 'no invented prices in pages');
 for (const banned of ['clears AAA','above 15:1','every component obeys','What ships','afternoon instead','to be confirmed at publish','real form built from'])
   ok(!pages.includes(banned), `P0 copy-truth ban absent: ${banned}`);
