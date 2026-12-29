@@ -1,4 +1,0 @@
-# SPA fallback (Cloudflare Pages equivalent of wrangler not_found_handling).
-# Real files (assets, favicon, llms.txt) are served first; every subroute
-# deep link falls through to the SPA shell.
-/* /index.html 200
