@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } fro
 /** Minimal client router for the Steadyblocks SPA (no dependency).
  *  Routes are real paths (/components/button); Cloudflare serves
  *  index.html for every unknown path (see wrangler.toml
- *  assets.not_found_handling + public/_redirects), and this router
+ *  assets.not_found_handling), and this router
  *  renders the matching subroute. Back/forward, modified clicks
  *  (new tab), hash anchors and scroll restoration are handled. */
 

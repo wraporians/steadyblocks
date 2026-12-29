@@ -31,7 +31,7 @@ ok(existsSync(join(dist, 'index.html')), 'dist/index.html exists (run npm run bu
 if (existsSync(dist)) {
   // True SPA: one shell, no prerendered route folders, fallback config present.
   ok(!existsSync(join(dist, 'components', 'index.html')), 'SPA: no prerendered route folders');
-  ok(readFileSync(join(dist, '_redirects'), 'utf8').includes('/* /index.html 200'), 'SPA fallback _redirects in dist');
+  ok(!existsSync(join(dist, '_redirects')), 'no _redirects in dist (Workers SPA handling via wrangler.toml; _redirects /* rule loops)');
   ok(readFileSync(join(root, 'wrangler.toml'), 'utf8').includes('not_found_handling = "single-page-application"'), 'wrangler SPA not_found_handling');
   const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   ok((sitemap.match(/<url>/g) || []).length === 77, 'sitemap lists 77 subroutes');

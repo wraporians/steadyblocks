@@ -12,7 +12,8 @@ per-route title/description/canonical/OG/Twitter meta). Subroutes are real
 paths — `/components/:slug`, `/docs/:slug`, `/themes`, `/playground`,
 `/blocks`, `/pricing`. Deep links work via Cloudflare SPA fallback:
 `wrangler.toml` `assets.not_found_handling = "single-page-application"`
-(Workers) and `public/_redirects` `/* /index.html 200` (Pages). No
+(Workers). No `public/_redirects` — its `/* /index.html 200` rule
+loops on Workers static assets and breaks the deploy. No
 prerendered route folders. `npm run build` = `tsc` + `vite build` +
 sitemap generation (77 routes).
 
@@ -94,9 +95,9 @@ are the planned shape (packages not on npm); licence wording on Pricing is
    source to `wraporians/steadyblocks` main (Coming Soon stays recoverable in
    git history at `bd5e047` and earlier), then in the Worker's build settings
    set build command `npm run build`, deploy/output directory `dist`,
-   root directory `/`, and SPA fallback ON (Workers: `wrangler.toml`
-   in repo already sets `not_found_handling`; Pages: `_redirects`
-   ships in dist). Verify a deep link refresh, not just `/`. Redeploy and verify below.
+   root directory `/`. SPA fallback comes from `wrangler.toml`
+   `not_found_handling` in repo — do not add a `public/_redirects`
+   `/*` rule, it loops on Workers. Verify a deep link refresh, not just `/`. Redeploy and verify below.
    Rollback: revert the build settings to serve `public/`, or revert the
    commit — either restores Coming Soon.
 4. Optional first: preview deployment / `preview.steadyblocks.dev` route and
