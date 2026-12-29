@@ -196,11 +196,13 @@ const PROPS: Record<string, [string, string, string][]> = {
 };
 
 export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Nav }) {
+  const [navOpen, setNavOpen] = useState(false);
   const rich = RICH_EXAMPLES[entry.slug];
   const importName = entry.name.replace(/ /g, '');
   return (
     <div className="docs wrap">
-      <nav aria-label="Components">
+      <nav aria-label="Components" className={navOpen ? 'comp-nav open' : 'comp-nav'}>
+        <button type="button" className="comp-nav-toggle tool-btn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>All components</button>
         <h2>Components</h2>
         {CATEGORIES.map((cat) => (
           <div key={cat}>
@@ -301,7 +303,7 @@ const PALETTES = [
   { id: 'level', name: 'Level', job: 'Default. Logo blue on navy-tinted paper; the brand colour.', light: ['#F2F7FC', '#FFFFFF', '#1668C4', '#16233A'], dark: ['#0E1626', '#16233A', '#2DB4F2', '#E8F1FA'], receipt: 'Light text 14.59:1, muted 6.99:1, accent 5.11:1 · Dark text 15.84:1, muted 9.47:1, accent 7.68:1' },
   { id: 'harbour', name: 'Harbour', job: 'Petrol blue for data-heavy, clinical and finance-adjacent products where green reads as success.', light: ['#F3F6F8', '#FFFFFF', '#0B5E7E', '#12202A'], dark: ['#0B141A', '#14212B', '#45B7DE', '#DFEAF1'], receipt: 'Light text 15.29:1, muted 7.19:1, accent 6.63:1 · Dark text 15.21:1, muted 9.22:1, accent 8.04:1' },
   { id: 'graphite', name: 'Graphite', job: 'Ink accent with a blue focus ring, for teams whose brand colour lives elsewhere. Proof focus is not accent.', light: ['#F5F6F7', '#FFFFFF', '#232A32', '#16191D'], dark: ['#101215', '#1A1D21', '#E6E9EC', '#E6E9EC'], receipt: 'Light text 16.30:1, muted 7.82:1, focus 5.38:1 · Dark text 15.39:1, muted 9.13:1, focus 8.43:1' },
-  { id: 'kiln', name: 'Kiln', job: 'Fired clay for consumer and editorial products. Warm without yellow.', light: ['#F8F5F3', '#FFFFFF', '#A83A22', '#261814'], dark: ['#17100D', '#221814', '#F08A5D', '#F0E4DC'], receipt: 'Light text 15.82:1, muted 7.97:1, accent 5.87:1 · Dark text 15.08:1, muted 8.51:1, accent 7.61:1' },
+  { id: 'kiln', name: 'Kiln', job: 'Fired clay for consumer and editorial products. Warm without yellow.', light: ['#F8F5F3', '#FFFFFF', '#A83A22', '#261814'], dark: ['#17100D', '#221814', '#F08A5D', '#F0E4DC'], receipt: 'Light text 15.82:1, muted 7.97:1, accent 5.87:1 · Dark text 15.08:1, muted 8.51:1, accent 7.61:1, border-strong 3.33:1 on raised' },
 ] as const;
 
 export function Themes({ nav }: { nav: Nav }) {

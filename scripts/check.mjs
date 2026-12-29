@@ -76,5 +76,10 @@ ok(app.includes('Skip to content') && app.includes('aria-current'), 'skip link +
 ok(!/google-analytics|gtag|plausible|posthog|mixpanel/i.test(app + shell), 'no analytics/trackers (privacy)');
 ok(existsSync(join(root, '.browserslistrc')), 'browser support declared (.browserslistrc)');
 
+const comfortSrc = readFileSync(join(root,'src/comfort.tsx'),'utf8');
+ok(comfortSrc.includes('role="group"') && comfortSrc.includes('aria-label={props.label}'), 'segmented control group label');
+const pagesSrc = readFileSync(join(root,'src/pages.tsx'),'utf8');
+ok(pagesSrc.includes('border-strong 3.33:1'), 'Kiln dark border receipt regenerated');
+ok(css.includes('.docs article{order:-1}') && css.includes('.comp-nav:not(.open)'), 'mobile article first, sidebar collapsed');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);

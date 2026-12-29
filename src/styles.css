@@ -140,6 +140,7 @@ ul.plain{margin:0;padding-left:20px} ul.plain li{margin-bottom:8px}
 
 /* Docs layout */
 .docs{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:64px}
+.comp-nav-toggle{display:none}
 .docs nav{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
 .nav-cat{font-size:.8125rem;font-weight:500;color:var(--muted);margin:16px 0 4px}
 .docs nav h2{font-size:.9375rem;margin:20px 0 8px}
@@ -199,7 +200,10 @@ dialog.search-dialog::backdrop{background:rgb(0 0 0/.45)}
   .bench-side{border-left:0;border-top:1px solid var(--border)}
   .spec-grid{grid-template-columns:minmax(0,1fr)}
   .docs{grid-template-columns:minmax(0,1fr)}
-  .docs nav{position:static;max-height:none}
+  .docs article{order:-1}
+  .docs nav{position:static;max-height:none;order:2}
+  .comp-nav-toggle{display:inline-flex;width:100%;justify-content:center}
+  .comp-nav:not(.open) h2,.comp-nav:not(.open) h3,.comp-nav:not(.open) ul{display:none}
   .comp-list a{grid-template-columns:minmax(0,1fr);gap:2px}
   .palette-row{grid-template-columns:minmax(0,1fr)}
   .hero{padding-top:32px}

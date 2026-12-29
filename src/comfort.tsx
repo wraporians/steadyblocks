@@ -70,7 +70,7 @@ function Seg<T extends string>(props: {
   return (
     <fieldset className="comfort-group">
       <legend>{props.label}</legend>
-      <div className="seg">
+      <div className="seg" role="group" aria-label={props.label}>
         {props.options.map((o) => (
           <button key={o.value} type="button" aria-pressed={props.value === o.value} onClick={() => props.onChange(o.value)}>
             {o.label}
