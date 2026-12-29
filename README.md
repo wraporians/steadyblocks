@@ -22,7 +22,7 @@ npm install
 npm run dev      # local dev
 npm run build    # tsc + vite build + dist/sitemap.xml (77 subroutes)
 npm run preview  # serve dist/
-npm run check    # 62 checks: catalogue, axes, SPA fallback, NFR budgets/headers
+npm run check    # 73 checks: catalogue, axes, SPA fallback, NFR budgets/headers
 ```
 
 ## Routes
@@ -49,7 +49,8 @@ first paint by the inline script in `index.html`. Axes set `data-sb-palette`,
 `<html>`; `src/styles.css` maps them to tokens (control height 36/44/52px,
 font scale 1/1.125/1.25, motion durations, palette colours). Controls live in
 the header (Comfort panel), the homepage bench, Themes and Playground. Search
-is Ctrl/Cmd-K. Dialog uses the native element (focus trap, Esc, focus return);
+is Ctrl/Cmd-K with arrow-key/Enter navigation and backdrop-click close;
+the Comfort panel closes on Esc and returns focus to its toggle. Dialog uses the native element (focus trap, Esc, focus return);
 Tabs implement roving tabindex with arrow/Home/End keys.
 
 Catalogue data (`src/data.ts`) is generated from the library registry
@@ -58,7 +59,7 @@ counts.
 
 ## QA status — read this
 
-Build passes (`tsc` clean), `npm run check` passes 62/62 (2026-12-29 live-review fixes: desktop Menu cascade, mode-toggle aria, 44px copy button, compact 36px floor, pending-page conditional copy, llms.txt link, search footer spacing). Screenshot QA done
+Build passes (`tsc` clean), `npm run check` passes 73/73 (2026-12-29: live-review fixes plus search arrow/Enter/backdrop, Comfort aria-controls/Esc, copy live region/error, 44px docs nav, heading/DOM order, reduced-motion specificity + smooth-scroll guard, motion-token transitions, MIT LICENSE). Screenshot QA done
 2026-12-27 with Chrome Headless Shell 149 (Playwright route interception
 serving `dist/`; loopback HTTP is blocked in this environment and the bundled
 Muse Chromium refuses headless startup). 12 screenshots in `qa-screenshots/`:
@@ -78,8 +79,8 @@ implemented). Also completed: status `on-*` tokens, og/theme-color/canonical
 meta using the SB monogram.
 
 Known limits: non-rich component pages have no live demo yet; install commands
-are the planned shape (packages not on npm); licence wording on Pricing is
-"to be confirmed at publish" on purpose.
+are the planned shape (packages not on npm). Licence: MIT, see `LICENSE`
+(matches the Pricing page and the library repository).
 
 ## Deploy / swap plan (when Suraj approves)
 
@@ -111,7 +112,7 @@ are the planned shape (packages not on npm); licence wording on Pricing is
 Do not push this app over the live site until the Cloudflare build settings in step 3 are changed with it — source alone does not deploy, and a half-swap risks the live Coming Soon.
 
 
-## NFR (verified 2026-12-29, `npm run check` 62/62)
+## NFR (verified 2026-12-29, `npm run check` 73/73)
 
 - **Performance budget:** JS 83.2 kB gzip (budget ≤100), CSS 4.2 kB gzip
   (≤10), self-hosted IBM Plex woff2, no router/analytics dependencies.

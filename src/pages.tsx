@@ -20,7 +20,7 @@ function Bench({ nav }: { nav: Nav }) {
   return (
     <div className="bench">
       <div className="bench-scene">
-        <h3>Book a fitting</h3>
+        <h2 className="bench-title">Book a fitting</h2>
         <p className="muted small">A working form using the site's token-driven CSS classes (the library packages are pre-release). Change density, text size or motion and watch it settle.</p>
         <form onSubmit={(e) => { e.preventDefault(); setDone(name ? `Booked ${slot} for ${name} (demo).` : `Booked ${slot} (demo).`); }}>
           <div className="field">
@@ -48,7 +48,7 @@ function Bench({ nav }: { nav: Nav }) {
       </div>
       <div className="bench-side">
         <div>
-          <h3>Comfort settings</h3>
+          <h2 className="bench-title">Comfort settings</h2>
           <ComfortControls />
         </div>
         <CodePanel title="Your root element" code={comfortCode(comfort)} />
@@ -201,26 +201,6 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
   const importName = entry.name.replace(/ /g, '');
   return (
     <div className="docs wrap">
-      <nav aria-label="Components" className={navOpen ? 'comp-nav open' : 'comp-nav'}>
-        <button type="button" className="comp-nav-toggle tool-btn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>All components</button>
-        <h2>Components</h2>
-        {CATEGORIES.map((cat) => (
-          <div key={cat}>
-            <h3 className="nav-cat">{cat}</h3>
-            <ul>
-              {COMPONENTS.filter((c) => c.category === cat).map((c) => (
-                <li key={c.slug}><a href={`/components/${c.slug}`} aria-current={c.slug === entry.slug ? 'page' : undefined}
-                  onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}{c.rich ? ' · live' : ''}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <h2>Guides</h2>
-        <ul>
-          <li><A to="/docs/theming" nav={nav}>Theming</A></li>
-          <li><A to="/docs/accessibility" nav={nav}>Accessibility</A></li>
-        </ul>
-      </nav>
       <article>
         <p className="breadcrumb"><A to="/components" nav={nav}>Components</A> / {entry.category} / {entry.name}</p>
         <h1>{entry.name}</h1>
@@ -237,7 +217,7 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           ? <PreviewCode preview={rich.preview()} code={rich.code} codeTitle={`${entry.slug}.tsx`} />
           : (
             <div className="pending">
-              <h3>Live example pending</h3>
+              <h2 className="pending-title">Live example pending</h2>
               <p style={{ margin: 0 }}>
                 {entry.name} is listed in the registry spec ({entry.frameworks.join(', ')}), but its interactive
                 example page is not written yet, and no demo is faked. Install and usage below show the planned shape.
@@ -301,6 +281,26 @@ export function ComponentDetail({ entry, nav }: { entry: ComponentEntry; nav: Na
           </table>
         </div>
       </article>
+      <nav aria-label="Components" className={navOpen ? 'comp-nav open' : 'comp-nav'}>
+        <button type="button" className="comp-nav-toggle tool-btn" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>All components</button>
+        <h2>Components</h2>
+        {CATEGORIES.map((cat) => (
+          <div key={cat}>
+            <h3 className="nav-cat">{cat}</h3>
+            <ul>
+              {COMPONENTS.filter((c) => c.category === cat).map((c) => (
+                <li key={c.slug}><a href={`/components/${c.slug}`} aria-current={c.slug === entry.slug ? 'page' : undefined}
+                  onClick={spaClick(nav, `/components/${c.slug}`)}>{c.name}{c.rich ? ' · live' : ''}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <h2>Guides</h2>
+        <ul>
+          <li><A to="/docs/theming" nav={nav}>Theming</A></li>
+          <li><A to="/docs/accessibility" nav={nav}>Accessibility</A></li>
+        </ul>
+      </nav>
     </div>
   );
 }
@@ -452,7 +452,6 @@ export const DOC_TITLES: Record<string, string> = Object.fromEntries(
 export function DocsIndex({ nav }: { nav: Nav }) {
   return (
     <div className="docs wrap">
-      <DocsNav nav={nav} current="" />
       <article>
         <h1>Documentation</h1>
         <p className="lede">Four guides, then the catalogue. Everything else is a component page.</p>
@@ -464,6 +463,7 @@ export function DocsIndex({ nav }: { nav: Nav }) {
           ))}
         </ul>
       </article>
+      <DocsNav nav={nav} current="" />
     </div>
   );
 }
@@ -493,12 +493,12 @@ export function DocsPage({ slug, nav }: { slug: string; nav: Nav }) {
   if (!page) return <NotFound nav={nav} />;
   return (
     <div className="docs wrap">
-      <DocsNav nav={nav} current={slug} />
       <article>
         <p className="breadcrumb"><A to="/docs" nav={nav}>Docs</A> / {page.title}</p>
         <h1>{page.title}</h1>
         {page.body(nav)}
       </article>
+      <DocsNav nav={nav} current={slug} />
     </div>
   );
 }

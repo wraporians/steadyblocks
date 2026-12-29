@@ -80,7 +80,7 @@ const comfortSrc = readFileSync(join(root,'src/comfort.tsx'),'utf8');
 ok(comfortSrc.includes('role="group"') && comfortSrc.includes('aria-label={props.label}'), 'segmented control group label');
 const pagesSrc = readFileSync(join(root,'src/pages.tsx'),'utf8');
 ok(pagesSrc.includes('border-strong 3.33:1'), 'Kiln dark border receipt regenerated');
-ok(css.includes('.docs article{order:-1}') && css.includes('.comp-nav:not(.open)'), 'mobile article first, sidebar collapsed');
+ok(/\.docs article\{order:-1/.test(css) && css.includes('.comp-nav:not(.open)'), 'mobile article first, sidebar collapsed');
 // Live-review regressions (2026-12-29): menu cascade, mode toggle semantics,
 // copy-button target, compact height arithmetic, pending boilerplate, llms link.
 ok(css.includes('.tool-btn.menu-toggle{display:none}') && css.includes('.tool-btn.menu-toggle{display:inline-flex}'), 'menu toggle hidden on desktop, shown mobile (specificity beats .tool-btn)');
@@ -90,5 +90,22 @@ ok(/\.btn\{[^}]*line-height:1\.2/.test(css), 'btn line-height keeps compact at 3
 ok(!data.includes('Spec below is from the registry'), 'no pending boilerplate claiming spec below on index rows');
 ok(pagesSrc.includes('href="/llms.txt"'), 'llms.txt is a link on agents page');
 ok(app.includes("padding: '12px 16px 16px'"), 'search dialog footer clear of results');
+
+// Remaining site UX (2026-12-29): search keyboard/backdrop, comfort disclosure,
+// copy live region, docs target, heading order, motion wiring, licence.
+ok(app.includes('ArrowDown') && app.includes('ArrowUp') && app.includes("e.key === 'Enter'"), 'search arrow/Enter keyboard navigation');
+ok(app.includes('e.target === e.currentTarget'), 'search/dialog backdrop click closes');
+ok(app.includes('aria-controls="comfort-panel"') && app.includes('id="comfort-panel"') && app.includes("e.key === 'Escape'"), 'comfort panel aria-controls + Esc close');
+const uiSrc = readFileSync(join(root,'src/ui.tsx'),'utf8');
+ok(uiSrc.includes('aria-live="polite"') && uiSrc.includes('Copy failed'), 'copy button live region + error state');
+ok(/\.docs nav a\{[^}]*min-height:44px/.test(css), 'docs nav links meet 44px target');
+ok(pagesSrc.indexOf('<h1>{entry.name}</h1>') < pagesSrc.indexOf('<h2>Components</h2>'), 'component article h1 precedes nav headings in DOM');
+ok(css.includes('html[data-sb-motion]{--motion-fast:0ms'), 'OS reduced-motion beats motion axis specificity');
+const routerSrc = readFileSync(join(root,'src/router.tsx'),'utf8');
+ok(routerSrc.includes('prefers-reduced-motion: reduce') && routerSrc.includes("behavior: reduced ? 'auto' : 'smooth'"), 'smooth scroll guarded by axis + OS');
+ok((css.match(/var\(--motion-base\)/g) || []).length >= 5 && css.includes('var(--motion-slow)'), 'motion base/slow tokens consumed by transitions');
+ok(existsSync(join(root,'LICENSE')) && readFileSync(join(root,'LICENSE'),'utf8').includes('MIT License'), 'site repo LICENSE present (MIT)');
+const readme = readFileSync(join(root,'README.md'),'utf8');
+ok(!readme.includes('to be confirmed at publish'), 'README licence wording matches MIT LICENSE');
 console.log(fail.length ? `\n${fail.length} check(s) failed` : '\nAll checks passed');
 process.exit(fail.length ? 1 : 0);

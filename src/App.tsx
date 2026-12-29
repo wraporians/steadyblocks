@@ -20,8 +20,11 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeResult, setActiveResult] = useState(0);
   const searchRef = useRef<HTMLDialogElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const resultRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const comfortBtnRef = useRef<HTMLButtonElement>(null);
   const didMountRef = useRef(false);
   const { comfort, set } = useComfort();
 
@@ -58,10 +61,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!comfortOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !searchOpen) {
+        setComfortOpen(false);
+        comfortBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [comfortOpen, searchOpen]);
+
+  useEffect(() => {
     const dlg = searchRef.current;
     if (!dlg) return;
     if (searchOpen && !dlg.open) {
       setQuery('');
+      setActiveResult(0);
       dlg.showModal();
       searchInputRef.current?.focus();
     }
@@ -74,6 +90,23 @@ export default function App() {
     const comps = COMPONENTS.map((c) => ({ to: `/components/${c.slug}`, label: `${c.name} component` }));
     return [...pages, ...comps].filter((r) => !q || r.label.toLowerCase().includes(q)).slice(0, 12);
   }, [query]);
+
+  const focusResult = (index: number) => {
+    if (results.length === 0) return;
+    const next = (index + results.length) % results.length;
+    setActiveResult(next);
+    resultRefs.current[next]?.focus();
+  };
+  const onSearchKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusResult(activeResult + (document.activeElement === searchInputRef.current ? 0 : 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); focusResult(activeResult - 1); }
+    else if (e.key === 'Home' && document.activeElement !== searchInputRef.current) { e.preventDefault(); focusResult(0); }
+    else if (e.key === 'End' && document.activeElement !== searchInputRef.current) { e.preventDefault(); focusResult(results.length - 1); }
+    else if (e.key === 'Enter' && document.activeElement === searchInputRef.current && results[activeResult]) {
+      e.preventDefault();
+      nav(results[activeResult].to);
+    }
+  };
 
   let page: React.ReactNode;
   if (path === '/') page = <Home nav={nav} />;
@@ -111,7 +144,7 @@ export default function App() {
             <button type="button" className="tool-btn" onClick={() => setSearchOpen(true)}>
               Search <kbd>Ctrl K</kbd>
             </button>
-            <button type="button" className="tool-btn" aria-expanded={comfortOpen} onClick={() => setComfortOpen((o) => !o)}>
+            <button ref={comfortBtnRef} type="button" className="tool-btn" aria-expanded={comfortOpen} aria-controls="comfort-panel" onClick={() => setComfortOpen((o) => !o)}>
               Comfort
             </button>
             {/* Action label, not a toggle state: no aria-pressed (it read "Light, pressed" in dark mode). */}
@@ -124,7 +157,7 @@ export default function App() {
           </div>
         </div>
         {comfortOpen && (
-          <div className="comfort-panel">
+          <div className="comfort-panel" id="comfort-panel">
             <div className="wrap"><ComfortControls /></div>
           </div>
         )}
@@ -155,15 +188,27 @@ export default function App() {
       </footer>
 
       <dialog ref={searchRef} className="search-dialog" aria-label="Search Steadyblocks"
-        onClose={() => setSearchOpen(false)}>
+        onClose={() => setSearchOpen(false)}
+        onClick={(e) => { if (e.target === e.currentTarget) setSearchOpen(false); }}
+        onKeyDown={onSearchKey}>
         <div style={{ padding: 16, borderBottom: '1px solid var(--border)' }}>
           <label htmlFor="site-search" style={{ fontWeight: 600, display: 'block', marginBottom: 8 }}>Search pages and components</label>
           <input ref={searchInputRef} id="site-search" className="input" type="search" value={query}
-            placeholder="button, themes, pricing…" onChange={(e) => setQuery(e.target.value)} />
+            placeholder="button, themes, pricing…" autoComplete="off"
+            aria-describedby="site-search-hint"
+            onChange={(e) => { setQuery(e.target.value); setActiveResult(0); }} />
+          <p id="site-search-hint" className="small muted" style={{ margin: '8px 0 0' }}>Arrow keys move, Enter opens the highlighted result.</p>
         </div>
         <ul className="search-results">
-          {results.map((r) => (
-            <li key={r.to}><a href={r.to} onClick={spaClick(nav, r.to)}>{r.label}</a></li>
+          {results.map((r, i) => (
+            <li key={r.to}>
+              <a ref={(el) => { resultRefs.current[i] = el; }} href={r.to}
+                className={i === activeResult ? 'active' : undefined}
+                aria-current={i === activeResult ? 'true' : undefined}
+                onMouseEnter={() => setActiveResult(i)}
+                onFocus={() => setActiveResult(i)}
+                onClick={spaClick(nav, r.to)}>{r.label}</a>
+            </li>
           ))}
           {results.length === 0 && <li style={{ padding: '10px 12px' }} className="muted">No matches for “{query}”.</li>}
         </ul>

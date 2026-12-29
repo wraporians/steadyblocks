@@ -17,7 +17,11 @@ export function useRoute(): [string, Nav, boolean] {
 
   const nav = useCallback<Nav>((to) => {
     if (normalize(to) === normalize(window.location.pathname)) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Motion axis and OS preference both veto smooth scrolling.
+      const motion = document.documentElement.dataset.sbMotion;
+      const reduced = motion === 'reduced' || motion === 'none'
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       return;
     }
     // Remember scroll position of the page we are leaving.

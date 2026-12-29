@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 /* SB monogram (Suraj pick 2026-12-27): cyan top bar, interlocking blue arms,
    base follows text colour so it inverts with mode. Geometry: logo-sb assets. */
@@ -14,15 +14,23 @@ export function Logo({ size = 34 }: { size?: number }) {
 }
 
 export function CodePanel({ title, code }: { title: string; code: string }) {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const label = state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy';
   return (
     <div className="code-panel">
       <div className="code-head">
         <span>{title}</span>
         <button type="button" onClick={async () => {
-          try { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 1600); }
-          catch { setCopied(false); }
-        }}>{copied ? 'Copied' : 'Copy'}</button>
+          window.clearTimeout(timer.current);
+          try { await navigator.clipboard.writeText(code); setState('copied'); }
+          catch { setState('failed'); }
+          timer.current = window.setTimeout(() => setState('idle'), 2400);
+        }}>{label}</button>
+        <span className="visually-hidden" role="status" aria-live="polite">
+          {state === 'copied' ? `${title} copied to clipboard.` : state === 'failed' ? `Copy failed. Select the ${title} code and copy it manually.` : ''}
+        </span>
       </div>
       <pre tabIndex={0}><code>{code}</code></pre>
     </div>
@@ -138,9 +146,10 @@ export function DialogExample() {
         <span className="muted" aria-live="polite">{result}</span>
       </div>
       <dialog ref={ref} className="sb-dialog" aria-labelledby={`${uid}-title`} aria-describedby={`${uid}-desc`}
+        onClick={(e) => { if (e.target === e.currentTarget) ref.current?.close(); }}
         onClose={() => setResult('Dialog closed. Focus returned to the button.')}>
         <div className="dialog-body">
-          <h3 id={`${uid}-title`}>Delete this draft?</h3>
+          <h2 className="dialog-title" id={`${uid}-title`}>Delete this draft?</h2>
           <p id={`${uid}-desc`} className="muted">The draft and its settings are removed. This cannot be undone. Press Esc to cancel.</p>
           <div className="dialog-actions">
             <button className="btn btn-secondary" type="button" onClick={() => ref.current?.close()}>Keep draft</button>
